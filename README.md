@@ -104,6 +104,32 @@ the bottom. It's a demand signal, not part of the score: lots of
 favourites on something still for sale can also mean it's overpriced or
 dodgy (the authenticity check flags "High interest, unsold").
 
+## Finding more (Nov 2026)
+
+Measured over 36 hours of scans before this change: the median clothing
+listing was on the dashboard for **one scan**, 561 good in-size finds
+(score 70+) came and went, and each scan showed only ~200 of the ~920
+clothing/tech listings that passed every filter.
+
+- **Bigger pages.** `max_items_per_watch` 40 → 96 (Vinted's own page
+  size): same number of requests, more than twice the listings per search,
+  and fewer relevance top-ups needed. A third of the watches were hitting
+  the 40 cap. If Vinted ever answers 400/422 to the bigger page, the scan
+  drops back to 40 for the rest of that run and says so in the log.
+- **Listings stay for a day.** `keep_unseen_hours` (24): a listing that
+  drops out of the results (pushed off the newest page, or sold) stays on
+  the dashboard with "last seen Xh ago" and a "May have sold" tag, scored
+  `scoring.unseen` (-5) lower. Notifications are decided before this, so
+  nothing re-notifies.
+- **More room.** `feed_size` 150 → 300 per section, `max_in_feed_default`
+  8 → 15, Tech `max_in_feed` 4 → 10. Use the filters and search to narrow.
+- **Dashboard:** "New since last visit" filter and tag (the count line says
+  how many), a search box in Filters (title, brand, size, condition; every
+  word must match), and starred listings keep a copy in the browser so they
+  stay under Starred, tagged "No longer in feed", after they leave it.
+- **Brand fix:** Vinted tags The White Company's baby range as "The Little
+  White Company", so both of those baby watches were rejecting everything.
+
 ## Scan #495: rate-limited into an empty feed
 
 Real incident, not a hypothetical. The watch list roughly tripled this

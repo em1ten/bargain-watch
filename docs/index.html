@@ -186,6 +186,9 @@
   .p-warn{background:var(--p-warn-bg);color:var(--p-warn);}
   .p-off{background:var(--p-off-bg);color:var(--p-off);}
   .p-low{background:var(--p-size-bg);color:var(--p-size);}
+  .p-gone{background:var(--line);color:var(--muted);}
+  .row.gone .title,.row.gone .price{opacity:.6;}
+  #search{width:100%;height:44px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font:inherit;font-size:16px;background:var(--surface);color:var(--text);box-sizing:border-box;}
   .meta .tick{color:var(--p-size);}
   .meta .next-size{margin-left:6px;font-size:12px;font-style:italic;}
   .note{margin-top:3px;font-size:12.5px;color:var(--warn);}
@@ -317,6 +320,10 @@
       <h2>Filters</h2>
       <button class="btn-quiet" id="close-filters" type="button">Done</button>
     </div>
+    <div class="group">
+      <label class="group-title" for="search" style="display:block;">Search</label>
+      <input id="search" type="search" placeholder="e.g. selvedge, Walkman, 16.5" autocomplete="off">
+    </div>
     <div class="group g-cat">
       <div class="group-title">Category</div>
       <div id="cat-side"></div>
@@ -363,7 +370,7 @@
     <footer>
       Ranked by condition (BNWT first), price under your cap for that search, and how recently it turned up.
       Listings come from Vinted's public search; this isn't affiliated with or endorsed by Vinted.
-      Stars are saved in this browser only.
+      Stars are saved in this browser only, and a starred listing stays under Starred after it leaves the feed.
       <a href="#" id="scan-settings">Scan token settings</a>
     </footer>
   </main>
@@ -391,13 +398,42 @@ const STAR_KEY = 'bargain-watch-starred';
 
 let starred = new Set();
 try { starred = new Set(JSON.parse(localStorage.getItem(STAR_KEY) || '[]')); } catch {}
-function saveStarred(){ try { localStorage.setItem(STAR_KEY, JSON.stringify([...starred])); } catch {} }
+// A copy of each starred card, so it can still be shown under Starred after
+// it drops out of the feed (the feed only holds the last day's listings).
+const STAR_CARDS_KEY = 'bargain-watch-starred-cards';
+let starredCards = {};
+try { starredCards = JSON.parse(localStorage.getItem(STAR_CARDS_KEY) || '{}') || {}; } catch {}
+function saveStarred(){
+  try {
+    localStorage.setItem(STAR_KEY, JSON.stringify([...starred]));
+    for (const id of Object.keys(starredCards)) if (!starred.has(Number(id)) && !starred.has(id)) delete starredCards[id];
+    localStorage.setItem(STAR_CARDS_KEY, JSON.stringify(starredCards));
+  } catch {}
+}
+function rememberStar(item){
+  const copy = Object.assign({}, item);
+  delete copy.gone;
+  starredCards[item.id] = copy;
+}
+
+// "New since last visit": the time this page was last left (hidden or
+// closed). Read once on load, so the markers stay put while browsing.
+const VISIT_KEY = 'bargain-watch-last-visit';
+let prevVisit = null;
+try { prevVisit = Number(localStorage.getItem(VISIT_KEY)) || null; } catch {}
+function markVisited(){ try { localStorage.setItem(VISIT_KEY, String(Math.floor(Date.now() / 1000))); } catch {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') markVisited(); });
+window.addEventListener('pagehide', markVisited);
+function sinceVisit(item){ return !!(prevVisit && item.first_seen && item.first_seen > prevVisit && !item.gone); }
+
+let searchText = '';
 
 const CATS = [
   ['all', 'Clothing'], ['tech', 'Tech'], ['music', 'Vinyl'],
   ['football', 'Sports'], ['baby', 'Baby'], ['shops', 'Shops']
 ];
 const SHOW = [
+  ['since_visit', 'New since last visit'],
   ['bnwt', 'BNWT'], ['is_new', 'New today'], ['is_bargain', 'Bargains'],
   ['starred', 'Starred'], ['my_size', 'My size'], ['off_menu', 'Off-menu']
 ];
@@ -472,6 +508,7 @@ function showToast(message, isError){
 function attrMatches(item, attr){
   switch (attr){
     case 'is_new':     return item.is_new;
+    case 'since_visit': return sinceVisit(item);
     case 'bnwt':       return item.condition === 'New with tags';
     case 'is_bargain': return item.is_bargain;
     case 'starred':    return starred.has(item.id);
@@ -492,6 +529,12 @@ function cardMatches(item){
   else if (isElectronics) categoryMatch = false; // every other view is clothing-only
   else categoryMatch = true;
   if (!categoryMatch) return false;
+  // Starred listings that have left the feed only show under Starred.
+  if (item.gone && !activeAttrs.has('starred')) return false;
+  if (searchText){
+    const hay = [item.title, item.watch, item.brand, item.size, item.condition, item.shop].filter(Boolean).join(' ').toLowerCase();
+    if (!searchText.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
   for (const attr of activeAttrs){
     if (!attrMatches(item, attr)) return false;
   }
@@ -562,6 +605,7 @@ function dealText(reason){
 
 function buildRow(item){
   const row = el('article', 'row');
+  if (item.gone) row.classList.add('gone');
 
   const thumb = el('div', 'thumb');
   if (item.photo){
@@ -594,6 +638,7 @@ function buildRow(item){
   if (item.marketplace === 'shop') label += ' · retail';
   if (label) bits.push(label);
   if (item.first_seen) bits.push('found ' + ago(item.first_seen));
+  if ((item.unseen || item.gone) && item.last_seen) bits.push('last seen ' + ago(item.last_seen));
   if (item.favourite_count) bits.push('♥\u00a0' + item.favourite_count);
   if (bits.length) meta.appendChild(el('span', null, (item.size ? ' · ' : '') + bits.join(' · ')));
   info.appendChild(meta);
@@ -602,7 +647,10 @@ function buildRow(item){
   if (item.condition_badge) tags.appendChild(el('span', 'pill p-cond', item.condition_badge));
   if (item.off_menu) tags.appendChild(el('span', 'pill p-off', 'Off-menu'));
   if (item.at_low) tags.appendChild(el('span', 'pill p-low', 'Lowest seen'));
-  if (item.is_new) tags.appendChild(el('span', 'pill p-new', 'New today'));
+  if (item.gone) tags.appendChild(el('span', 'pill p-gone', 'No longer in feed'));
+  else if (item.unseen) tags.appendChild(el('span', 'pill p-gone', 'May have sold'));
+  if (sinceVisit(item)) tags.appendChild(el('span', 'pill p-new', 'New since last visit'));
+  else if (item.is_new) tags.appendChild(el('span', 'pill p-new', 'New today'));
   const deal = dealText(item.bargain_reason);
   if (deal) tags.appendChild(el('span', 'pill p-deal', deal));
   (item.caution_flags || []).forEach(flag => tags.appendChild(el('span', 'pill p-warn', '\u26a0 ' + flag)));
@@ -648,7 +696,7 @@ function buildRow(item){
   star.setAttribute('aria-pressed', starred.has(item.id) ? 'true' : 'false');
   star.innerHTML = '<span class="dot">' + ICON_STAR + '</span>';
   star.addEventListener('click', () => {
-    if (starred.has(item.id)) starred.delete(item.id); else starred.add(item.id);
+    if (starred.has(item.id)) starred.delete(item.id); else { starred.add(item.id); rememberStar(item); }
     saveStarred();
     if (activeAttrs.has('starred')) { renderFeed(); return; }
     const on = starred.has(item.id);
@@ -678,8 +726,10 @@ function renderFeed(){
   visible.forEach(item => frag.appendChild(buildRow(item)));
   feedEl.appendChild(frag);
   const word = visible.length === 1 ? 'listing' : 'listings';
-  document.getElementById('count').textContent = `${visible.length} ${word}`;
-  document.getElementById('count-m').textContent = `${visible.length} ${word}`;
+  const fresh = activeAttrs.has('since_visit') ? 0 : visible.filter(sinceVisit).length;
+  const extra = fresh ? ` · ${fresh} new` : '';
+  document.getElementById('count').textContent = `${visible.length} ${word}${extra}`;
+  document.getElementById('count-m').textContent = `${visible.length} ${word}${extra}`;
 }
 
 /* ---------- controls ---------- */
@@ -734,7 +784,7 @@ function syncCategories(){
 }
 
 function anyFilterActive(){
-  return activeCategory !== 'all' || activeAttrs.size > 0 || selectedBrand !== null || selectedSizes.size > 0;
+  return activeCategory !== 'all' || activeAttrs.size > 0 || selectedBrand !== null || selectedSizes.size > 0 || !!searchText;
 }
 
 function syncControls(){
@@ -748,7 +798,9 @@ function syncControls(){
     c.classList.toggle('on', on);
     c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  const n = activeAttrs.size + selectedSizes.size + (selectedBrand ? 1 : 0);
+  const n = activeAttrs.size + selectedSizes.size + (selectedBrand ? 1 : 0) + (searchText ? 1 : 0);
+  const sb = document.getElementById('search');
+  if (sb.value.trim().toLowerCase() !== searchText) sb.value = searchText;
   const badge = document.getElementById('filter-n');
   badge.textContent = n;
   badge.style.display = n ? 'inline-flex' : 'none';
@@ -826,11 +878,18 @@ document.addEventListener('change', (e) => {
   }
 });
 
+let searchTimer = null;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchText = e.target.value.trim().toLowerCase(); update(); }, 150);
+});
+
 document.getElementById('clear-filters').addEventListener('click', () => {
   activeCategory = 'all';
   activeAttrs.clear();
   selectedBrand = null;
   selectedSizes.clear();
+  searchText = '';
   populateDynamicControls();
   update();
 });
@@ -994,6 +1053,15 @@ async function load(){
         feedData = feedData.concat(shopData.feed || []);
       }
     } catch {}
+
+    // Refresh the saved copy of anything starred that's still in the feed,
+    // and bring back the ones that have gone so Starred still lists them.
+    const inFeed = new Set(feedData.map(i => String(i.id)));
+    feedData.forEach(i => { if (starred.has(i.id)) rememberStar(i); });
+    Object.values(starredCards).forEach(c => {
+      if (!inFeed.has(String(c.id)) && starred.has(c.id)) feedData.push(Object.assign({}, c, { gone: true, is_new: false }));
+    });
+    saveStarred();
 
     populateDynamicControls();
     update();
