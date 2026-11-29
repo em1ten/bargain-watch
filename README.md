@@ -96,6 +96,14 @@ Every clothing watch keeps at least one slot, and no watch gets more than
 subcategories (Vinyl, Sports, Baby, Tech) are each ranked
 separately, so a busy one can't crowd out a quiet one.
 
+**Most favourited.** Each Vinted card carries its favourite count
+(`favourite_count`, refreshed every scan since cards are rebuilt from live
+results) and shows it as ♥ N. The dashboard's "Most favourited" sort
+ranks by it, ties broken by score. Shop cards have no count and sink to
+the bottom. It's a demand signal, not part of the score: lots of
+favourites on something still for sale can also mean it's overpriced or
+dodgy (the authenticity check flags "High interest, unsold").
+
 ## Scan #495: rate-limited into an empty feed
 
 Real incident, not a hypothetical. The watch list roughly tripled this
