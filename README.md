@@ -334,29 +334,19 @@ not "cheap vs a shop price nobody's actually charging". The on-card badge
 changed from `-77%` (vs a guessed RRP) to `-58% of cap` (vs your own
 ceiling) to reflect what it's actually measuring.
 
-## Deliberately read-only dashboard (plus an optional Scan now button)
+## Deliberately read-only dashboard
 
-The page has no settings and no write access to anything by default. All
+The page has no settings and no write access to anything. All
 configuration lives in `config.json` in this repo, protected by your GitHub
 login. To change anything (brands, sizes, price ceilings, notification
 tiers), edit `config.json` on GitHub and commit; the next scan picks it up.
-The browser only stores your stars, your filter choices and, if you set it
-up, the scan token below - none of it leaves the browser.
+The browser only stores your stars (with a copy of each starred card), your
+filter choices and when you last looked - none of it leaves the browser.
 
-### Scan now
-
-The **Scan now** button starts the "Vinted scan" workflow straight away, then
-waits for the new results (about 5-8 minutes, plus a minute for GitHub Pages
-to publish) and reloads the feed by itself.
-
-It needs a GitHub token saved in that browser: the first tap asks for one.
-Use a fine-grained token limited to this repo with only **Actions: Read and
-write** (the same kind as the cron-job.org trigger; it can start and cancel
-workflow runs, but can't read or change any code). It's stored in that
-browser's local storage, never in the page or the repo. "Scan token
-settings" in the footer lets you replace or forget it. Without a token, the
-dialog links to the workflow's page on GitHub, where **Run workflow** does
-the same thing.
+(A Scan now button that started the workflow with a GitHub token saved in
+the browser was removed in Nov 2026; the page now deletes any token it had
+saved. To scan straight away, use **Run workflow** on the "Vinted scan"
+workflow in the Actions tab.)
 
 ## Setup (10 minutes)
 
@@ -540,7 +530,7 @@ signal in the whole project: Shopify tells you the actual "was" price
 straight from the retailer, no guessing needed.
 
 **The catch:** only works for shops that happen to run on Shopify. Not
-every retailer does. Currently configured for fourteen shops (see `shop_watches`) — add more to `shop_watches` in
+every retailer does. Currently configured for thirteen shops (see `shop_watches`) — add more to `shop_watches` in
 `config.json` if you find other shops you like that are also on Shopify
 (`{domain}/products.json` returning real product data is the quick way to
 check).
