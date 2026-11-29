@@ -1,4 +1,4 @@
-{"version":2,"scan":54,"items":{
+{"version":2,"scan":55,"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -11583,7 +11583,6 @@
 "shop-weekendoffender.com-15323757609339":{"first_scan":43,"first_seen":1795528308,"high":12.0,"low":12.0,"prices":[[43,12.0]]},
 "shop-weekendoffender.com-15326708466043":{"first_scan":43,"first_seen":1795528308,"high":70.0,"low":70.0,"prices":[[43,70.0]]},
 "shop-weekendoffender.com-15326709023099":{"first_scan":43,"first_seen":1795528308,"high":59.5,"low":59.5,"prices":[[43,59.5]]},
-"shop-weekendoffender.com-15326709612923":{"first_scan":43,"first_seen":1795528308,"high":26.0,"low":26.0,"prices":[[43,26.0]]},
 "shop-weekendoffender.com-15326709645691":{"first_scan":43,"first_seen":1795528308,"high":65.0,"low":65.0,"prices":[[43,65.0]]},
 "shop-weekendoffender.com-15326709776763":{"first_scan":43,"first_seen":1795528308,"high":50.0,"low":50.0,"prices":[[43,50.0]]},
 "shop-weekendoffender.com-15326709842299":{"first_scan":43,"first_seen":1795528308,"high":50.0,"low":50.0,"prices":[[43,50.0]]},
@@ -12771,7 +12770,6 @@
 "shop-www.peggsandson.com-16000165675388":{"first_scan":43,"first_seen":1795528308,"high":235.0,"low":235.0,"prices":[[43,235.0]]},
 "shop-www.peggsandson.com-16000165806460":{"first_scan":43,"first_seen":1795528308,"high":215.0,"low":215.0,"prices":[[43,215.0]]},
 "shop-www.peggsandson.com-16000165839228":{"first_scan":43,"first_seen":1795528308,"high":335.0,"low":335.0,"prices":[[43,335.0]]},
-"shop-www.peggsandson.com-16000165904764":{"first_scan":43,"first_seen":1795528308,"high":335.0,"low":335.0,"prices":[[43,335.0]]},
 "shop-www.peggsandson.com-16000166003068":{"first_scan":43,"first_seen":1795528308,"high":235.0,"low":235.0,"prices":[[43,235.0]]},
 "shop-www.peggsandson.com-16000239141244":{"first_scan":43,"first_seen":1795528308,"high":450.0,"low":450.0,"prices":[[43,450.0]]},
 "shop-www.peggsandson.com-16000239599996":{"first_scan":43,"first_seen":1795528308,"high":450.0,"low":450.0,"prices":[[43,450.0]]},
