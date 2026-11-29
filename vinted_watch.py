@@ -79,6 +79,9 @@ DEFAULT_SCORING = {
     "price_drop": 10,
     "explicit_size": 6,
     "next_size": -10,
+    # A listing kept on the dashboard after it dropped out of the results
+    # (keep_unseen_hours) - it may have sold, so it ranks a little lower.
+    "unseen": -5,
     "caution_flag_penalty": 20,
 }
 FRESH_HOURS = 24        # "Just listed" on the dashboard = first seen within this
@@ -341,6 +344,10 @@ def _build_search_params(watch, currency, per_page, catalog_ids, new_api, order=
     return params
 
 
+# Set to 40 for the rest of the scan if Vinted ever refuses a bigger page.
+_PER_PAGE_LIMIT = [None]
+
+
 def run_search(session, domain, watch, currency, per_page, catalog_ids, max_retries=3, api_paths=None, order=None):
     # Vinted moves its internal endpoints without warning - /api/v2/catalog/items
     # went from working to 404-on-every-request in September 2026 with the
@@ -350,6 +357,8 @@ def run_search(session, domain, watch, currency, per_page, catalog_ids, max_retr
     # "http" is used as a complete URL (different host); anything else is
     # treated as a path on the configured domain.
     paths = api_paths or API_PATH_CANDIDATES
+    if _PER_PAGE_LIMIT[0]:
+        per_page = min(per_page, _PER_PAGE_LIMIT[0])
     last_exc = None
     for path in paths:
         url = path if path.startswith("http") else f"https://{domain}{path}"
@@ -371,6 +380,14 @@ def run_search(session, domain, watch, currency, per_page, catalog_ids, max_retr
             if resp.status_code == 404:
                 last_exc = requests.HTTPError(f"404 Client Error: Not Found for url: {resp.url}")
                 break  # this path is gone - try the next candidate rather than retrying it
+            if resp.status_code in (400, 422) and per_page > 40:
+                # max_items_per_watch went from 40 to 96 (Vinted's own page
+                # size) in Nov 2026. If the API won't take that, drop back
+                # to 40 for the whole scan instead of failing every watch.
+                print(f"    {resp.status_code} with per_page={per_page} - falling back to 40 for this scan")
+                _PER_PAGE_LIMIT[0] = per_page = 40
+                params = _build_search_params(watch, currency, per_page, catalog_ids, new_api="api.vinted.co.uk" in url, order=order)
+                continue
             try:
                 resp.raise_for_status()
             except requests.RequestException as e:
@@ -1381,6 +1398,10 @@ def main():
     queue_for_digest(digest_candidates)
     maybe_send_digest(ntfy_topic, notify_cfg)
 
+    for c in all_cards:  # everything found in this scan's results
+        c["last_seen"] = now
+        c.pop("unseen", None)
+
     # A watch whose request failed this time keeps its cards from the last
     # scan, rather than vanishing from the dashboard until the next one.
     if errors and not aborted:
@@ -1389,6 +1410,37 @@ def main():
         if carried:
             print(f"Carrying forward {len(carried)} card(s) from the last scan for {len(failed)} failed watch(es)")
             all_cards.extend(carried)
+
+    # Keep a listing on the dashboard for keep_unseen_hours after it drops
+    # out of the results. Busy searches push things off the newest page
+    # within the hour, so before this the median clothing listing was on
+    # the dashboard for one scan, and 561 good in-size finds came and went
+    # in 36 hours. A listing that has gone from the results may have sold -
+    # the card says "last seen" so that's clear - and ranks a little lower.
+    # Notifications are already decided above, so these can't re-notify.
+    keep_hours = config.get("keep_unseen_hours", 24)
+    if keep_hours:
+        live_ids = {c["id"] for c in all_cards}
+        live_watches = {w["name"] for w in scan_plan}
+        cutoff = now - keep_hours * 3600
+        kept_over = 0
+        for old in previous_feed:
+            if old.get("marketplace") == "shop" or old.get("id") in live_ids:
+                continue
+            if old.get("watch") not in live_watches:
+                continue
+            last = old.get("last_seen")
+            if not last or last < cutoff:
+                continue
+            card = dict(old)
+            if not card.get("unseen"):
+                card["score"] = round(card["score"] + scoring.get("unseen", -5), 1)
+                card["unseen"] = True
+            all_cards.append(card)
+            live_ids.add(card["id"])
+            kept_over += 1
+        if kept_over:
+            print(f"Kept {kept_over} listing(s) seen in the last {keep_hours}h but not in this scan's results")
 
     # De-dupe, rank, trim
     unique = {}
