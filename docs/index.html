@@ -402,7 +402,7 @@ const SHOW = [
   ['starred', 'Starred'], ['my_size', 'My size'], ['off_menu', 'Off-menu']
 ];
 const SORTS = [
-  ['rank', 'Best match'], ['newest', 'Newest'],
+  ['rank', 'Best match'], ['newest', 'Newest'], ['favourites', 'Most favourited'],
   ['price-low', 'Price: low to high'], ['price-high', 'Price: high to low']
 ];
 
@@ -519,6 +519,11 @@ function sortItems(items){
       if (wb != null) return 1;
       return 0;
     });
+  } else if (sortMode === 'favourites'){
+    // Vinted favourite count as of the latest scan (cards are rebuilt from
+    // fresh results every scan). Shop cards have none, so they sink.
+    // Ties keep the usual ranking.
+    arr.sort((a, b) => ((b.favourite_count || 0) - (a.favourite_count || 0)) || ((b.score || 0) - (a.score || 0)));
   } else if (sortMode === 'price-low' || sortMode === 'price-high'){
     arr.sort((a, b) => {
       const pa = priceOf(a) ?? Infinity;
@@ -589,6 +594,7 @@ function buildRow(item){
   if (item.marketplace === 'shop') label += ' · retail';
   if (label) bits.push(label);
   if (item.first_seen) bits.push('found ' + ago(item.first_seen));
+  if (item.favourite_count) bits.push('♥\u00a0' + item.favourite_count);
   if (bits.length) meta.appendChild(el('span', null, (item.size ? ' · ' : '') + bits.join(' · ')));
   info.appendChild(meta);
 
