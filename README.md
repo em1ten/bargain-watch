@@ -116,11 +116,18 @@ clothing/tech listings that passed every filter.
   and fewer relevance top-ups needed. A third of the watches were hitting
   the 40 cap. If Vinted ever answers 400/422 to the bigger page, the scan
   drops back to 40 for the rest of that run and says so in the log.
-- **Listings stay for a day.** `keep_unseen_hours` (24): a listing that
-  drops out of the results (pushed off the newest page, or sold) stays on
-  the dashboard with "last seen Xh ago" and a "May have sold" tag, scored
-  `scoring.unseen` (-5) lower. Notifications are decided before this, so
-  nothing re-notifies.
+- **Listings stay a while - unless they've sold.** `keep_unseen_hours`
+  (12): a listing that newer listings have pushed off its search's newest
+  page stays on the dashboard with "last seen Xh ago" and a "May have
+  sold" tag, scored `scoring.unseen` (-5) lower. A listing that would
+  still be on that page if it were for sale goes straight away: Vinted ids
+  rise with listing time (checked: rank correlation 0.82 between id and
+  first seen), so if its id is newer than the oldest one on the page and
+  it isn't there, it sold or was taken down. Relevance-only searches and
+  pages that weren't full keep nothing over. (The first version, 1 Dec
+  2026, kept everything for 24h and 30% of the dashboard was held-over
+  listings, many sold.) Notifications are decided before this, so nothing
+  re-notifies. The scan log says how many were kept and dropped.
 - **More room.** `feed_size` 150 → 300 per section, `max_in_feed_default`
   8 → 15, Tech `max_in_feed` 4 → 10. Use the filters and search to narrow.
 - **Dashboard:** "New since last visit" filter and tag (the count line says
