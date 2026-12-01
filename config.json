@@ -9,8 +9,8 @@
   "feed_size": 300,
   "max_in_feed_default": 15,
   "relevance_fallback_min": 6,
-  "_keep_unseen_note": "Hours a listing stays on the dashboard after it drops out of the search results (newer listings push it off the page, or it sold). Shown as 'last seen', scored scoring.unseen lower. 0 turns it off.",
-  "keep_unseen_hours": 24,
+  "_keep_unseen_note": "Hours a listing stays on the dashboard after newer listings push it off its search's newest page. A listing that would still be on that page if it were for sale (its id is newer than the oldest one there) has sold or been removed and goes straight away, as does anything missing from a relevance-only search or a page that wasn't full. Kept ones show 'last seen', score scoring.unseen lower. 0 turns it off.",
+  "keep_unseen_hours": 12,
   "notifications": {
     "_comment": "Clothing watches can push; everything else only goes in the morning digest (set a watch's notify to push / digest / off to change that). A push needs score >= push_min_score; at most one push per scan and max_pushes_per_day a day; nothing in quiet_hours (UK time). Held-back finds go in the digest.",
     "push_min_score": 95,

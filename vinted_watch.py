@@ -1210,6 +1210,10 @@ def main():
     if NOTIFY_STATE.get("queue"):
         NOTIFY_STATE["queue"] = {k: v for k, v in NOTIFY_STATE["queue"].items() if v.get("watch") in live_watches}
 
+    # Per watch: oldest listing id on this scan's newest page (0 when the
+    # page wasn't full, i.e. every match came back). See keep_unseen_hours.
+    newest_floor = {}
+
     for watch in scan_plan:
         name = watch["name"]
         # global_exclude was written with clothing/kids-junk in mind ('case'
@@ -1284,6 +1288,15 @@ def main():
             report_item_shape(raw_items, watch_name=name, force_if_condition_missing=bool(watch.get("allowed_conditions")))
             if len(raw_items) >= per_page and order == orders[-1]:
                 print(f"  ! hit the {per_page}-result page cap - there may be more on Vinted than this scan saw")
+            if order == "newest_first":
+                # The oldest listing on the newest page. Vinted ids rise with
+                # listing time, so a listing from an earlier scan with a
+                # higher id than this would have been on the page if it were
+                # still for sale: it has sold or been taken down. Only ones
+                # older than this can have just been pushed off the page.
+                page_size = min(per_page, _PER_PAGE_LIMIT[0] or per_page)
+                ids = [int(i["id"]) for i in raw_items if str(i.get("id", "")).isdigit() and not i.get("promoted")]
+                newest_floor[name] = min(ids) if (len(raw_items) >= page_size and ids) else 0
 
             for item in raw_items:
                 item_id_str = str(item.get("id"))
@@ -1412,18 +1425,23 @@ def main():
             all_cards.extend(carried)
 
     # Keep a listing on the dashboard for keep_unseen_hours after it drops
-    # out of the results. Busy searches push things off the newest page
-    # within the hour, so before this the median clothing listing was on
-    # the dashboard for one scan, and 561 good in-size finds came and went
-    # in 36 hours. A listing that has gone from the results may have sold -
-    # the card says "last seen" so that's clear - and ranks a little lower.
-    # Notifications are already decided above, so these can't re-notify.
-    keep_hours = config.get("keep_unseen_hours", 24)
+    # out of the results - but only when it was pushed off the newest page
+    # by newer listings, not when it sold. Vinted ids rise with listing
+    # time, so a listing newer than the oldest one on this scan's newest
+    # page would still be on that page if it were for sale; if it isn't,
+    # it sold or was removed, and it goes. Watches searched by relevance
+    # only, or whose newest page wasn't full, keep nothing over: there,
+    # missing means gone. (The first version kept everything for 24h and
+    # the dashboard filled up with sold listings.) Kept ones say "last
+    # seen", rank a little lower, and can't re-notify (notifications are
+    # decided above).
+    keep_hours = config.get("keep_unseen_hours", 12)
     if keep_hours:
         live_ids = {c["id"] for c in all_cards}
         live_watches = {w["name"] for w in scan_plan}
         cutoff = now - keep_hours * 3600
         kept_over = 0
+        gone = 0
         for old in previous_feed:
             if old.get("marketplace") == "shop" or old.get("id") in live_ids:
                 continue
@@ -1432,6 +1450,10 @@ def main():
             last = old.get("last_seen")
             if not last or last < cutoff:
                 continue
+            floor = newest_floor.get(old.get("watch"))
+            if not floor or not str(old.get("id", "")).isdigit() or int(old["id"]) >= floor:
+                gone += 1
+                continue
             card = dict(old)
             if not card.get("unseen"):
                 card["score"] = round(card["score"] + scoring.get("unseen", -5), 1)
@@ -1439,8 +1461,8 @@ def main():
             all_cards.append(card)
             live_ids.add(card["id"])
             kept_over += 1
-        if kept_over:
-            print(f"Kept {kept_over} listing(s) seen in the last {keep_hours}h but not in this scan's results")
+        print(f"Kept {kept_over} listing(s) pushed off the newest page in the last {keep_hours}h; "
+              f"dropped {gone} that would still be on it if they were for sale (sold or removed)")
 
     # De-dupe, rank, trim
     unique = {}
