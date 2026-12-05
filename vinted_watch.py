@@ -451,16 +451,23 @@ def _accessibility_label_fields(item):
     regex rather than positional splitting so it's tolerant of fields
     being reordered or omitted for other item types (electronics with no
     size, say). Cached on the item dict so three lookups (brand, size,
-    status) on the same card don't reparse the same string three times."""
+    status) on the same card don't reparse the same string three times.
+
+    On 2 Dec 2026 Vinted lower-cased the keys ("brand: Nudie Jeans,
+    condition: Very good, size: ...") and every lookup came back empty for
+    three days: no sizes, so the size filter let everything through, no
+    condition, so BNWT scoring and new-only watches stopped working. Keys
+    now match in any case, and the LAST match wins, because the label
+    starts with the title and a title can contain "size: L" itself."""
     cached = item.get("_parsed_label")
     if cached is not None:
         return cached
     label = ((item.get("item_box") or {}).get("accessibility_label")) or ""
     parsed = {}
     for key in ("Brand", "Condition", "Size"):
-        match = re.search(rf"{re.escape(key)}:\s*([^,]+)", label)
-        if match:
-            parsed[key] = match.group(1).strip()
+        matches = re.findall(rf"\b{re.escape(key)}:\s*([^,]+)", label, flags=re.IGNORECASE)
+        if matches:
+            parsed[key] = matches[-1].strip()
     item["_parsed_label"] = parsed
     return parsed
 
@@ -572,7 +579,7 @@ def report_item_shape(items, watch_name=None, force_if_condition_missing=False):
         sample = {}
         for k, v in first.items():
             if isinstance(v, (dict, list)):
-                sample[k] = json.dumps(v)[:120]
+                sample[k] = json.dumps(v)[:400 if k == "item_box" else 120]
             else:
                 sample[k] = v
         print(f"  [shape] could not resolve: {', '.join(missing)}. Full sample item below -")
@@ -1213,6 +1220,10 @@ def main():
     # Per watch: oldest listing id on this scan's newest page (0 when the
     # page wasn't full, i.e. every match came back). See keep_unseen_hours.
     newest_floor = {}
+    # How many results came back with no condition at all. Every clothing
+    # listing has one, so if most don't, Vinted has changed its response
+    # again and the size/condition filters have quietly stopped working.
+    label_health = Counter()
 
     for watch in scan_plan:
         name = watch["name"]
@@ -1299,6 +1310,9 @@ def main():
                 newest_floor[name] = min(ids) if (len(raw_items) >= page_size and ids) else 0
 
             for item in raw_items:
+                label_health["items"] += 1
+                if not item_status(item):
+                    label_health["no_condition"] += 1
                 item_id_str = str(item.get("id"))
                 if item_id_str in seen_here:
                     continue
@@ -1424,6 +1438,16 @@ def main():
             print(f"Carrying forward {len(carried)} card(s) from the last scan for {len(failed)} failed watch(es)")
             all_cards.extend(carried)
 
+    if label_health["items"] >= 200 and label_health["no_condition"] > 0.5 * label_health["items"]:
+        msg = (f"{label_health['no_condition']} of {label_health['items']} results had no condition. "
+               "Vinted has probably changed its search response: size and condition filters "
+               "aren't working. Check the [shape] lines in the scan log.")
+        print("!!! " + msg)
+        today_str = uk_now().strftime("%Y-%m-%d")
+        if ntfy_topic and NOTIFY_STATE.get("health_alert_day") != today_str:
+            if notify_ntfy(ntfy_topic, "Bargain Watch needs fixing", msg, priority="high", tags=("warning",)):
+                NOTIFY_STATE["health_alert_day"] = today_str
+
     # Keep a listing on the dashboard for keep_unseen_hours after it drops
     # out of the results - but only when it was pushed off the newest page
     # by newer listings, not when it sold. Vinted ids rise with listing
@@ -1451,7 +1475,9 @@ def main():
             if not last or last < cutoff:
                 continue
             floor = newest_floor.get(old.get("watch"))
-            if not floor or not str(old.get("id", "")).isdigit() or int(old["id"]) >= floor:
+            # No condition means it was built while the label parsing was
+            # broken (2-5 Dec 2026), so its size was never checked either.
+            if not old.get("condition") or not floor or not str(old.get("id", "")).isdigit() or int(old["id"]) >= floor:
                 gone += 1
                 continue
             card = dict(old)
