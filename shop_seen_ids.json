@@ -1,4 +1,4 @@
-{"version":2,"scan":69,"items":{
+{"version":2,"scan":70,"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -17,8 +17,6 @@
 "shop-andsons.co.uk-15023711486339":{"first_scan":2,"first_seen":1794319837,"high":110.0,"low":95.0,"prices":[[2,110.0],[38,95.0],[60,110.0]]},
 "shop-andsons.co.uk-15023853994371":{"first_scan":1,"first_seen":null,"high":80.0,"low":70.0,"prices":[[1,80.0],[48,70.0]]},
 "shop-andsons.co.uk-15029982101891":{"first_scan":1,"first_seen":null,"high":65.0,"low":65.0,"prices":[[1,65.0]]},
-"shop-andsons.co.uk-15029986328963":{"first_scan":61,"first_seen":1796264991,"high":75.0,"low":75.0,"prices":[[61,75.0]]},
-"shop-andsons.co.uk-15035155874179":{"first_scan":1,"first_seen":null,"high":160.0,"low":120.0,"prices":[[1,160.0],[26,140.0],[48,120.0]]},
 "shop-andsons.co.uk-15037555147139":{"first_scan":1,"first_seen":null,"high":145.0,"low":95.0,"prices":[[1,115.0],[2,145.0],[26,100.0],[38,95.0],[60,145.0]]},
 "shop-andsons.co.uk-15050249830787":{"first_scan":1,"first_seen":null,"high":120.0,"low":120.0,"prices":[[1,120.0]]},
 "shop-andsons.co.uk-15054342881667":{"first_scan":2,"first_seen":1794319837,"high":130.0,"low":115.0,"prices":[[2,130.0],[48,115.0],[60,130.0]]},
@@ -72,7 +70,6 @@
 "shop-andsons.co.uk-15373432979843":{"first_scan":1,"first_seen":null,"high":35.0,"low":30.0,"prices":[[1,35.0],[48,30.0]]},
 "shop-andsons.co.uk-15385191514499":{"first_scan":2,"first_seen":1794319837,"high":400.0,"low":400.0,"prices":[[2,400.0]]},
 "shop-andsons.co.uk-15392763249027":{"first_scan":2,"first_seen":1794319837,"high":95.0,"low":95.0,"prices":[[2,95.0]]},
-"shop-andsons.co.uk-15392782778755":{"first_scan":60,"first_seen":1796179723,"high":75.0,"low":75.0,"prices":[[60,75.0]]},
 "shop-andsons.co.uk-15392793231747":{"first_scan":1,"first_seen":null,"high":85.0,"low":70.0,"prices":[[1,70.0],[2,85.0],[26,70.0],[60,85.0]]},
 "shop-andsons.co.uk-15392800932227":{"first_scan":1,"first_seen":null,"high":85.0,"low":70.0,"prices":[[1,70.0],[2,85.0],[26,70.0],[60,85.0]]},
 "shop-andsons.co.uk-15393574945155":{"first_scan":1,"first_seen":null,"high":115.0,"low":115.0,"prices":[[1,115.0]]},
