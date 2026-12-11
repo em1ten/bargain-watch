@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796895918,
+  "generated_at": 1796968559,
   "errors": [
     "The Cream Store"
   ],
@@ -22,7 +22,7 @@
         "business": true
       },
       "discount_pct": 71,
-      "score": 109.8,
+      "score": 109.9,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -40,8 +40,8 @@
       "compare_at_price": 175.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 133.87,
+      "observations": 76,
+      "typical_price": 132.76,
       "off_menu": false
     },
     {
@@ -62,7 +62,7 @@
         "business": true
       },
       "discount_pct": 70,
-      "score": 109.1,
+      "score": 109.2,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -80,48 +80,48 @@
       "compare_at_price": 199.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 152.9,
+      "observations": 76,
+      "typical_price": 151.67,
       "off_menu": false
     },
     {
-      "id": "shop-jeanstore.co.uk-15069367402877",
-      "title": "Napapijri Giovi Short Jacket - Stormy Weather",
+      "id": "shop-jeanstore.co.uk-16016679698813",
+      "title": "Service Works Patterned Easy Chef Shirt - Brown Leopard",
       "watch": "Jeanstore",
-      "brand": "Napapijri",
+      "brand": "Service Works",
       "size": "L",
       "condition": "New",
-      "price": "31.80 GBP",
-      "price_amount": 31.8,
+      "price": "68.00 GBP",
+      "price_amount": 68.0,
       "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/2577/9994/files/NA4ICKG1Y-HERO.jpg?v=1742317808",
-      "url": "https://jeanstore.co.uk/products/napapijri-giovi-short-jacket-stormy-weather",
+      "photo": "https://cdn.shopify.com/s/files/1/2577/9994/files/SW344-PatternedEasyChefShirt-BrownLeopard-1_70489c0a-2ce0-4fae-b834-2c21a57e1d13.jpg?v=1789030729",
+      "url": "https://jeanstore.co.uk/products/service-works-patterned-easy-chef-shirt-brown-leopard",
       "seller": {
         "login": "Jeanstore",
         "profile_url": "",
         "business": true
       },
-      "discount_pct": 80,
-      "score": 97.5,
+      "discount_pct": 20,
+      "score": 96.3,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
-      "is_bargain": true,
-      "bargain_reason": "-80%",
+      "is_bargain": false,
+      "bargain_reason": "-20%",
       "source": "core",
       "listed_at": null,
       "condition_badge": "NEW",
       "category": "electronics",
       "subcategory": "shops",
-      "price_dropped": false,
-      "price_drop_pct": null,
-      "previous_price": null,
+      "price_dropped": true,
+      "price_drop_pct": 20,
+      "previous_price": 85.0,
       "marketplace": "shop",
-      "compare_at_price": 159.0,
+      "compare_at_price": 85.0,
       "at_low": true,
-      "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 46.64,
+      "was_price_seen": true,
+      "observations": 76,
+      "typical_price": 78.29,
       "off_menu": false
     },
     {
@@ -142,7 +142,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 95.6,
+      "score": 95.7,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -160,8 +160,8 @@
       "compare_at_price": 89.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 69.42,
+      "observations": 76,
+      "typical_price": 69.09,
       "off_menu": false
     },
     {
@@ -182,7 +182,7 @@
         "business": true
       },
       "discount_pct": 70,
-      "score": 94.2,
+      "score": 94.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -200,8 +200,8 @@
       "compare_at_price": 109.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 42.87,
+      "observations": 76,
+      "typical_price": 42.74,
       "off_menu": false
     },
     {
@@ -222,7 +222,7 @@
         "business": true
       },
       "discount_pct": 70,
-      "score": 94.2,
+      "score": 94.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -240,8 +240,8 @@
       "compare_at_price": 129.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 50.74,
+      "observations": 76,
+      "typical_price": 50.58,
       "off_menu": false
     },
     {
@@ -262,7 +262,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -280,8 +280,8 @@
       "compare_at_price": 189.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 93.24,
+      "observations": 76,
+      "typical_price": 93.01,
       "off_menu": false
     },
     {
@@ -302,7 +302,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -320,8 +320,8 @@
       "compare_at_price": 195.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 96.2,
+      "observations": 76,
+      "typical_price": 95.96,
       "off_menu": false
     },
     {
@@ -342,7 +342,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -360,8 +360,8 @@
       "compare_at_price": 85.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 41.93,
+      "observations": 76,
+      "typical_price": 41.83,
       "off_menu": false
     },
     {
@@ -382,7 +382,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -400,8 +400,8 @@
       "compare_at_price": 129.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 63.64,
+      "observations": 76,
+      "typical_price": 63.48,
       "off_menu": false
     },
     {
@@ -422,7 +422,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -440,8 +440,8 @@
       "compare_at_price": 89.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 43.91,
+      "observations": 76,
+      "typical_price": 43.8,
       "off_menu": false
     },
     {
@@ -462,7 +462,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -480,8 +480,8 @@
       "compare_at_price": 90.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 44.4,
+      "observations": 76,
+      "typical_price": 44.29,
       "off_menu": false
     },
     {
@@ -502,7 +502,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 92.3,
+      "score": 92.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -520,8 +520,8 @@
       "compare_at_price": 69.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 34.04,
+      "observations": 76,
+      "typical_price": 33.96,
       "off_menu": false
     },
     {
@@ -542,7 +542,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 90.0,
+      "score": 90.1,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -560,8 +560,8 @@
       "compare_at_price": 210.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 180.13,
+      "observations": 76,
+      "typical_price": 179.41,
       "off_menu": false
     },
     {
@@ -582,7 +582,7 @@
         "business": true
       },
       "discount_pct": 44,
-      "score": 88.4,
+      "score": 88.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -600,8 +600,8 @@
       "compare_at_price": 170.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 123.4,
+      "observations": 76,
+      "typical_price": 123.03,
       "off_menu": false
     },
     {
@@ -622,7 +622,7 @@
         "business": true
       },
       "discount_pct": 43,
-      "score": 87.9,
+      "score": 88.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -640,8 +640,8 @@
       "compare_at_price": 150.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 76,
-      "typical_price": 109.01,
+      "observations": 77,
+      "typical_price": 108.7,
       "off_menu": false
     },
     {
@@ -662,7 +662,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 87.8,
+      "score": 88.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -680,8 +680,8 @@
       "compare_at_price": 59.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 35.01,
+      "observations": 77,
+      "typical_price": 34.94,
       "off_menu": false
     },
     {
@@ -702,7 +702,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 87.8,
+      "score": 88.0,
       "my_size": false,
       "size_tier": null,
       "is_new": false,
@@ -720,8 +720,8 @@
       "compare_at_price": 65.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 38.57,
+      "observations": 77,
+      "typical_price": 38.49,
       "off_menu": false
     },
     {
@@ -742,7 +742,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 87.8,
+      "score": 88.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -760,8 +760,8 @@
       "compare_at_price": 119.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 70.62,
+      "observations": 77,
+      "typical_price": 70.47,
       "off_menu": false
     },
     {
@@ -782,7 +782,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 87.8,
+      "score": 88.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -800,8 +800,8 @@
       "compare_at_price": 135.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 80.11,
+      "observations": 77,
+      "typical_price": 79.95,
       "off_menu": false
     },
     {
@@ -822,7 +822,7 @@
         "business": true
       },
       "discount_pct": 79,
-      "score": 87.4,
+      "score": 87.5,
       "my_size": true,
       "size_tier": "next",
       "is_new": false,
@@ -840,8 +840,8 @@
       "compare_at_price": 145.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 43.8,
+      "observations": 76,
+      "typical_price": 43.62,
       "off_menu": false
     },
     {
@@ -862,7 +862,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 86.4,
+      "score": 86.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -880,8 +880,8 @@
       "compare_at_price": 40.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 22.93,
+      "observations": 76,
+      "typical_price": 22.89,
       "off_menu": false
     },
     {
@@ -902,7 +902,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 86.4,
+      "score": 86.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -920,8 +920,8 @@
       "compare_at_price": 40.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 22.93,
+      "observations": 76,
+      "typical_price": 22.89,
       "off_menu": false
     },
     {
@@ -942,7 +942,7 @@
         "business": true
       },
       "discount_pct": 34,
-      "score": 85.6,
+      "score": 85.7,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -960,8 +960,8 @@
       "compare_at_price": 119.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 105.13,
+      "observations": 76,
+      "typical_price": 104.79,
       "off_menu": false
     },
     {
@@ -982,7 +982,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 85.5,
+      "score": 85.7,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1000,8 +1000,8 @@
       "compare_at_price": 110.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 61.18,
+      "observations": 77,
+      "typical_price": 61.1,
       "off_menu": false
     },
     {
@@ -1022,7 +1022,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 85.5,
+      "score": 85.7,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1040,8 +1040,8 @@
       "compare_at_price": 50.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 27.93,
+      "observations": 76,
+      "typical_price": 27.89,
       "off_menu": false
     },
     {
@@ -1062,7 +1062,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 85.5,
+      "score": 85.7,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1080,8 +1080,8 @@
       "compare_at_price": 49.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 27.93,
+      "observations": 76,
+      "typical_price": 27.89,
       "off_menu": false
     },
     {
@@ -1102,7 +1102,7 @@
         "business": true
       },
       "discount_pct": 49,
-      "score": 85.0,
+      "score": 85.2,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1120,8 +1120,8 @@
       "compare_at_price": 225.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 127.37,
+      "observations": 77,
+      "typical_price": 127.21,
       "off_menu": false
     },
     {
@@ -1142,7 +1142,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 84.8,
+      "score": 85.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1160,8 +1160,8 @@
       "compare_at_price": 60.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 32.93,
+      "observations": 76,
+      "typical_price": 32.89,
       "off_menu": false
     },
     {
@@ -1182,7 +1182,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 84.8,
+      "score": 85.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1200,8 +1200,8 @@
       "compare_at_price": 60.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 32.93,
+      "observations": 76,
+      "typical_price": 32.89,
       "off_menu": false
     },
     {
@@ -1222,7 +1222,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 84.8,
+      "score": 85.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1240,8 +1240,8 @@
       "compare_at_price": 59.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 32.93,
+      "observations": 76,
+      "typical_price": 32.89,
       "off_menu": false
     },
     {
@@ -1262,7 +1262,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 84.8,
+      "score": 85.0,
       "my_size": false,
       "size_tier": null,
       "is_new": false,
@@ -1280,8 +1280,8 @@
       "compare_at_price": 50.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 36.18,
+      "observations": 77,
+      "typical_price": 36.1,
       "off_menu": false
     },
     {
@@ -1302,7 +1302,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 84.3,
+      "score": 84.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1320,8 +1320,8 @@
       "compare_at_price": 210.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 113.8,
+      "observations": 76,
+      "typical_price": 113.68,
       "off_menu": false
     },
     {
@@ -1342,7 +1342,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1360,8 +1360,8 @@
       "compare_at_price": 195.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 181.74,
+      "observations": 76,
+      "typical_price": 181.14,
       "off_menu": false
     },
     {
@@ -1382,7 +1382,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1400,8 +1400,8 @@
       "compare_at_price": 169.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 157.51,
+      "observations": 76,
+      "typical_price": 156.99,
       "off_menu": false
     },
     {
@@ -1422,7 +1422,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1440,29 +1440,29 @@
       "compare_at_price": 185.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 172.42,
+      "observations": 76,
+      "typical_price": 171.86,
       "off_menu": false
     },
     {
-      "id": "shop-www.stuartslondon.com-10668375081307",
-      "title": "Autry Medalist Low Sneakers - Brown",
+      "id": "shop-www.stuartslondon.com-10634634854747",
+      "title": "Autry Reelwind Low Sneakers - Ecru/Black",
       "watch": "Stuarts London",
       "brand": "Autry",
-      "size": "BROWN / 8, BROWN / 9",
+      "size": "ECRU / 41, ECRU / 42, ECRU / 43, ECRU / 44, ECRU / 45",
       "condition": "New",
-      "price": "115.50 GBP",
-      "price_amount": 115.5,
+      "price": "118.30 GBP",
+      "price_amount": 118.3,
       "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/0943/8307/9771/files/1_aa6336b1-0ff7-41b2-8979-4b9cf16de149.jpg?v=1788339263",
-      "url": "https://www.stuartslondon.com/products/autry-medalist-low-sneakers-brown",
+      "photo": "https://cdn.shopify.com/s/files/1/0943/8307/9771/files/55_b8cff135-a49d-4e46-83b0-6306d1bac391.jpg?v=1786461102",
+      "url": "https://www.stuartslondon.com/products/autry-reelwind-low-sneakers-ecru-black",
       "seller": {
         "login": "Stuarts London",
         "profile_url": "",
         "business": true
       },
       "discount_pct": 30,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1477,11 +1477,11 @@
       "price_drop_pct": null,
       "previous_price": null,
       "marketplace": "shop",
-      "compare_at_price": 165.0,
+      "compare_at_price": 169.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 153.78,
+      "observations": 76,
+      "typical_price": 156.99,
       "off_menu": false
     },
     {
@@ -1502,7 +1502,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1520,8 +1520,8 @@
       "compare_at_price": 149.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 80.87,
+      "observations": 76,
+      "typical_price": 80.79,
       "off_menu": false
     },
     {
@@ -1542,7 +1542,7 @@
         "business": true
       },
       "discount_pct": 47,
-      "score": 84.2,
+      "score": 84.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1560,8 +1560,8 @@
       "compare_at_price": 160.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 94.33,
+      "observations": 76,
+      "typical_price": 94.21,
       "off_menu": false
     },
     {
@@ -1582,7 +1582,7 @@
         "business": true
       },
       "discount_pct": 46,
-      "score": 84.1,
+      "score": 84.3,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1600,48 +1600,8 @@
       "compare_at_price": 46.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 27.93,
-      "off_menu": false
-    },
-    {
-      "id": "shop-www.stuartslondon.com-10559559795035",
-      "title": "New Balance ABZORB 1890 Trainers - Garnet",
-      "watch": "Stuarts London",
-      "brand": "New Balance",
-      "size": "GARNET / 8.5, GARNET / 9.5, GARNET / 10.5, GARNET / 11",
-      "condition": "New",
-      "price": "99.00 GBP",
-      "price_amount": 99.0,
-      "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/0943/8307/9771/files/2_59f07d00-6abb-428d-b93d-94b65b5cb5f5.jpg?v=1782741889",
-      "url": "https://www.stuartslondon.com/products/new-balance-abzorb-1890-trainers-garnet",
-      "seller": {
-        "login": "Stuarts London",
-        "profile_url": "",
-        "business": true
-      },
-      "discount_pct": 38,
-      "score": 83.8,
-      "my_size": true,
-      "size_tier": "now",
-      "is_new": false,
-      "is_bargain": true,
-      "bargain_reason": "-38%",
-      "source": "core",
-      "listed_at": null,
-      "condition_badge": "NEW",
-      "category": "electronics",
-      "subcategory": "shops",
-      "price_dropped": false,
-      "price_drop_pct": null,
-      "previous_price": null,
-      "marketplace": "shop",
-      "compare_at_price": 159.0,
-      "at_low": true,
-      "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 119.0,
+      "observations": 76,
+      "typical_price": 27.89,
       "off_menu": false
     },
     {
@@ -1662,7 +1622,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 83.7,
+      "score": 83.9,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1680,8 +1640,48 @@
       "compare_at_price": 449.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 239.67,
+      "observations": 76,
+      "typical_price": 239.47,
+      "off_menu": false
+    },
+    {
+      "id": "shop-www.stuartslondon.com-10559559795035",
+      "title": "New Balance ABZORB 1890 Trainers - Garnet",
+      "watch": "Stuarts London",
+      "brand": "New Balance",
+      "size": "GARNET / 8.5, GARNET / 9.5, GARNET / 10.5, GARNET / 11",
+      "condition": "New",
+      "price": "99.00 GBP",
+      "price_amount": 99.0,
+      "estimated_total": null,
+      "photo": "https://cdn.shopify.com/s/files/1/0943/8307/9771/files/2_59f07d00-6abb-428d-b93d-94b65b5cb5f5.jpg?v=1782741889",
+      "url": "https://www.stuartslondon.com/products/new-balance-abzorb-1890-trainers-garnet",
+      "seller": {
+        "login": "Stuarts London",
+        "profile_url": "",
+        "business": true
+      },
+      "discount_pct": 38,
+      "score": 83.9,
+      "my_size": true,
+      "size_tier": "now",
+      "is_new": false,
+      "is_bargain": true,
+      "bargain_reason": "-38%",
+      "source": "core",
+      "listed_at": null,
+      "condition_badge": "NEW",
+      "category": "electronics",
+      "subcategory": "shops",
+      "price_dropped": false,
+      "price_drop_pct": null,
+      "previous_price": null,
+      "marketplace": "shop",
+      "compare_at_price": 159.0,
+      "at_low": true,
+      "was_price_seen": true,
+      "observations": 76,
+      "typical_price": 118.74,
       "off_menu": false
     },
     {
@@ -1702,7 +1702,7 @@
         "business": true
       },
       "discount_pct": 29,
-      "score": 83.2,
+      "score": 83.4,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1720,8 +1720,8 @@
       "compare_at_price": 419.0,
       "at_low": true,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 390.2,
+      "observations": 76,
+      "typical_price": 389.0,
       "off_menu": false
     },
     {
@@ -1742,7 +1742,7 @@
         "business": true
       },
       "discount_pct": 42,
-      "score": 83.1,
+      "score": 83.3,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1760,8 +1760,8 @@
       "compare_at_price": 130.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 84.28,
+      "observations": 77,
+      "typical_price": 84.16,
       "off_menu": false
     },
     {
@@ -1782,7 +1782,7 @@
         "business": true
       },
       "discount_pct": 41,
-      "score": 82.4,
+      "score": 82.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1800,8 +1800,8 @@
       "compare_at_price": 185.0,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 122.37,
+      "observations": 77,
+      "typical_price": 122.21,
       "off_menu": false
     },
     {
@@ -1816,6 +1816,46 @@
       "estimated_total": null,
       "photo": "https://cdn.shopify.com/s/files/1/1213/2346/files/Patagonia_BetterSweaterVest_Vest_Black_01.jpg?v=1749483453",
       "url": "https://www.urbanindustry.co.uk/products/patagonia-better-sweater-fleece-vest-black",
+      "seller": {
+        "login": "Urban Industry",
+        "profile_url": "",
+        "business": true
+      },
+      "discount_pct": 33,
+      "score": 71.2,
+      "my_size": true,
+      "size_tier": "now",
+      "is_new": false,
+      "is_bargain": true,
+      "bargain_reason": "-33%",
+      "source": "core",
+      "listed_at": null,
+      "condition_badge": "NEW",
+      "category": "electronics",
+      "subcategory": "shops",
+      "price_dropped": false,
+      "price_drop_pct": null,
+      "previous_price": null,
+      "marketplace": "shop",
+      "compare_at_price": 119.95,
+      "at_low": true,
+      "was_price_seen": false,
+      "observations": 35,
+      "typical_price": 93.66,
+      "off_menu": false
+    },
+    {
+      "id": "shop-www.urbanindustry.co.uk-15476292026753",
+      "title": "Patagonia Retro Pile Jacket",
+      "watch": "Urban Industry",
+      "brand": "Patagonia",
+      "size": "S / Brown / Cinnamon Brown, M / Brown / Cinnamon Brown, L / Brown / Cinnamon Brown, XL / Brown / Cinnamon Brown",
+      "condition": "New",
+      "price": "106.95 GBP",
+      "price_amount": 106.95,
+      "estimated_total": null,
+      "photo": "https://cdn.shopify.com/s/files/1/1213/2346/files/Patagonia_RetroPile_Jacket_BrownCinnamonBrown_01.jpg?v=1790068964",
+      "url": "https://www.urbanindustry.co.uk/products/patagonia-retro-pile-jacket-cinnamon-brown-2260201",
       "seller": {
         "login": "Urban Industry",
         "profile_url": "",
@@ -1837,51 +1877,11 @@
       "price_drop_pct": null,
       "previous_price": null,
       "marketplace": "shop",
-      "compare_at_price": 119.95,
-      "at_low": true,
-      "was_price_seen": false,
-      "observations": 34,
-      "typical_price": 94.07,
-      "off_menu": false
-    },
-    {
-      "id": "shop-www.urbanindustry.co.uk-15476292026753",
-      "title": "Patagonia Retro Pile Jacket",
-      "watch": "Urban Industry",
-      "brand": "Patagonia",
-      "size": "S / Brown / Cinnamon Brown, M / Brown / Cinnamon Brown, L / Brown / Cinnamon Brown, XL / Brown / Cinnamon Brown",
-      "condition": "New",
-      "price": "106.95 GBP",
-      "price_amount": 106.95,
-      "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/1213/2346/files/Patagonia_RetroPile_Jacket_BrownCinnamonBrown_01.jpg?v=1790068964",
-      "url": "https://www.urbanindustry.co.uk/products/patagonia-retro-pile-jacket-cinnamon-brown-2260201",
-      "seller": {
-        "login": "Urban Industry",
-        "profile_url": "",
-        "business": true
-      },
-      "discount_pct": 33,
-      "score": 71.0,
-      "my_size": true,
-      "size_tier": "now",
-      "is_new": false,
-      "is_bargain": true,
-      "bargain_reason": "-33%",
-      "source": "core",
-      "listed_at": null,
-      "condition_badge": "NEW",
-      "category": "electronics",
-      "subcategory": "shops",
-      "price_dropped": false,
-      "price_drop_pct": null,
-      "previous_price": null,
-      "marketplace": "shop",
       "compare_at_price": 159.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 34,
-      "typical_price": 125.48,
+      "observations": 35,
+      "typical_price": 124.95,
       "off_menu": false
     },
     {
@@ -1902,7 +1902,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 68.5,
+      "score": 68.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1920,8 +1920,8 @@
       "compare_at_price": 149.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 34,
-      "typical_price": 118.19,
+      "observations": 35,
+      "typical_price": 117.81,
       "off_menu": false
     },
     {
@@ -1942,7 +1942,7 @@
         "business": true
       },
       "discount_pct": 32,
-      "score": 67.9,
+      "score": 68.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -1960,8 +1960,8 @@
       "compare_at_price": 94.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 34,
-      "typical_price": 70.54,
+      "observations": 35,
+      "typical_price": 70.38,
       "off_menu": false
     },
     {
@@ -1982,7 +1982,7 @@
         "business": true
       },
       "discount_pct": 36,
-      "score": 67.1,
+      "score": 67.3,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2000,8 +2000,8 @@
       "compare_at_price": 69.95,
       "at_low": true,
       "was_price_seen": false,
-      "observations": 34,
-      "typical_price": 46.13,
+      "observations": 35,
+      "typical_price": 46.09,
       "off_menu": false
     },
     {
@@ -2022,7 +2022,7 @@
         "business": true
       },
       "discount_pct": 60,
-      "score": 50.0,
+      "score": 50.2,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2040,7 +2040,7 @@
       "compare_at_price": 200.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 79.0,
       "off_menu": true
     },
@@ -2062,7 +2062,7 @@
         "business": true
       },
       "discount_pct": 61,
-      "score": 50.0,
+      "score": 50.2,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2080,7 +2080,7 @@
       "compare_at_price": 150.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 59.0,
       "off_menu": true
     },
@@ -2102,7 +2102,7 @@
         "business": true
       },
       "discount_pct": 34,
-      "score": 40.9,
+      "score": 41.1,
       "my_size": false,
       "size_tier": null,
       "is_new": false,
@@ -2120,7 +2120,7 @@
       "compare_at_price": 38.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 25.0,
       "off_menu": true
     },
@@ -2142,7 +2142,7 @@
         "business": true
       },
       "discount_pct": 34,
-      "score": 40.9,
+      "score": 41.1,
       "my_size": false,
       "size_tier": null,
       "is_new": false,
@@ -2160,7 +2160,7 @@
       "compare_at_price": 38.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 25.0,
       "off_menu": true
     },
@@ -2182,7 +2182,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 39.9,
+      "score": 40.1,
       "my_size": false,
       "size_tier": null,
       "is_new": false,
@@ -2200,7 +2200,7 @@
       "compare_at_price": 109.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 75.0,
       "off_menu": true
     },
@@ -2222,7 +2222,7 @@
         "business": true
       },
       "discount_pct": 21,
-      "score": 38.9,
+      "score": 39.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2240,8 +2240,8 @@
       "compare_at_price": 95.0,
       "at_low": false,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 110.2,
+      "observations": 76,
+      "typical_price": 109.74,
       "off_menu": false
     },
     {
@@ -2262,7 +2262,7 @@
         "business": true
       },
       "discount_pct": 21,
-      "score": 38.9,
+      "score": 39.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2280,8 +2280,8 @@
       "compare_at_price": 95.0,
       "at_low": false,
       "was_price_seen": true,
-      "observations": 75,
-      "typical_price": 110.2,
+      "observations": 76,
+      "typical_price": 109.74,
       "off_menu": false
     },
     {
@@ -2302,7 +2302,7 @@
         "business": true
       },
       "discount_pct": 51,
-      "score": 36.8,
+      "score": 37.1,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2320,7 +2320,7 @@
       "compare_at_price": 65.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 32.0,
       "off_menu": false
     },
@@ -2342,7 +2342,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 36.5,
+      "score": 36.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2360,7 +2360,7 @@
       "compare_at_price": 425.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 212.5,
       "off_menu": false
     },
@@ -2382,7 +2382,7 @@
         "business": true
       },
       "discount_pct": 50,
-      "score": 36.2,
+      "score": 36.5,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2400,7 +2400,7 @@
       "compare_at_price": 70.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 75,
+      "observations": 76,
       "typical_price": 35.0,
       "off_menu": false
     },
@@ -2422,7 +2422,7 @@
         "business": true
       },
       "discount_pct": 48,
-      "score": 35.8,
+      "score": 36.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2440,7 +2440,7 @@
       "compare_at_price": 65.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 34.0,
       "off_menu": false
     },
@@ -2462,7 +2462,7 @@
         "business": true
       },
       "discount_pct": 45,
-      "score": 34.8,
+      "score": 35.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2480,8 +2480,8 @@
       "compare_at_price": 100.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 54.21,
+      "observations": 77,
+      "typical_price": 54.22,
       "off_menu": false
     },
     {
@@ -2502,7 +2502,7 @@
         "business": true
       },
       "discount_pct": 45,
-      "score": 34.8,
+      "score": 35.0,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2520,8 +2520,8 @@
       "compare_at_price": 100.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 54.21,
+      "observations": 77,
+      "typical_price": 54.22,
       "off_menu": false
     },
     {
@@ -2542,7 +2542,7 @@
         "business": true
       },
       "discount_pct": 44,
-      "score": 34.4,
+      "score": 34.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2560,8 +2560,8 @@
       "compare_at_price": 405.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
-      "typical_price": 219.82,
+      "observations": 77,
+      "typical_price": 219.88,
       "off_menu": false
     },
     {
@@ -2582,7 +2582,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 29.9,
+      "score": 30.1,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2600,7 +2600,7 @@
       "compare_at_price": 95.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 66.0,
       "off_menu": false
     },
@@ -2622,7 +2622,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 29.5,
+      "score": 29.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2640,7 +2640,7 @@
       "compare_at_price": 225.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 157.5,
       "off_menu": false
     },
@@ -2662,7 +2662,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 29.5,
+      "score": 29.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2680,8 +2680,48 @@
       "compare_at_price": 249.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 174.3,
+      "off_menu": false
+    },
+    {
+      "id": "shop-clutch-cafe.com-15352428921219",
+      "title": "Jelado Warmup Reverse Weave Hooded Sweatshirt Grass Green",
+      "watch": "Clutch Cafe",
+      "brand": "Jelado",
+      "size": "Large",
+      "condition": "New",
+      "price": "136.50 USD",
+      "price_amount": 136.5,
+      "estimated_total": null,
+      "photo": "https://cdn.shopify.com/s/files/1/2549/6314/files/Jelado-Warmup-Reverse-Weave-Hooded-Sweatshirt-Grass-Green-Hooded-Sweatshirt-Clutch-Cafe-London.jpg?v=1757100098",
+      "url": "https://clutch-cafe.com/products/jelado-warmup-reverse-weave-hooded-sweatshirt-grass-green",
+      "seller": {
+        "login": "Clutch Cafe",
+        "profile_url": "",
+        "business": true
+      },
+      "discount_pct": 30,
+      "score": 29.8,
+      "my_size": true,
+      "size_tier": "now",
+      "is_new": false,
+      "is_bargain": true,
+      "bargain_reason": "-30%",
+      "source": "core",
+      "listed_at": null,
+      "condition_badge": "NEW",
+      "category": "electronics",
+      "subcategory": "shops",
+      "price_dropped": false,
+      "price_drop_pct": null,
+      "previous_price": null,
+      "marketplace": "shop",
+      "compare_at_price": 195.0,
+      "at_low": false,
+      "was_price_seen": false,
+      "observations": 77,
+      "typical_price": 136.5,
       "off_menu": false
     },
     {
@@ -2702,7 +2742,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 29.5,
+      "score": 29.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2720,24 +2760,24 @@
       "compare_at_price": 195.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 76,
+      "observations": 77,
       "typical_price": 136.5,
       "off_menu": false
     },
     {
-      "id": "shop-clutch-cafe.com-15352429248899",
-      "title": "Jelado Warmup Reverse Weave Hooded Sweatshirt Grape",
-      "watch": "Clutch Cafe",
-      "brand": "Jelado",
-      "size": "Large, X-Large",
+      "id": "shop-blacksmith-store.com-4495747678289",
+      "title": "Deadstock - BDU Ripstop Overshirt - Black",
+      "watch": "Blacksmith Store",
+      "brand": "Deadstock SALE",
+      "size": "Small, Medium, Large",
       "condition": "New",
-      "price": "136.50 USD",
-      "price_amount": 136.5,
+      "price": "42.00 GBP",
+      "price_amount": 42.0,
       "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/2549/6314/files/Jelado-Warmup-Reverse-Weave-Hooded-Sweatshirt-Grape-Hooded-Sweatshirt-Clutch-Cafe-London.jpg?v=1757100104",
-      "url": "https://clutch-cafe.com/products/jelado-warmup-reverse-weave-hooded-sweatshirt-grape",
+      "photo": "https://cdn.shopify.com/s/files/1/1242/5594/products/Fatigue-BDU-Ripstop-jacket-black-6.jpg?v=1580731549",
+      "url": "https://blacksmith-store.com/products/deadstock-bdu-overshirt-black",
       "seller": {
-        "login": "Clutch Cafe",
+        "login": "Blacksmith Store",
         "profile_url": "",
         "business": true
       },
@@ -2757,11 +2797,11 @@
       "price_drop_pct": null,
       "previous_price": null,
       "marketplace": "shop",
-      "compare_at_price": 195.0,
+      "compare_at_price": 60.0,
       "at_low": false,
       "was_price_seen": false,
       "observations": 76,
-      "typical_price": 136.5,
+      "typical_price": 42.0,
       "off_menu": false
     },
     {
@@ -2782,7 +2822,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 22.5,
+      "score": 22.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2800,7 +2840,7 @@
       "compare_at_price": 145.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 87.0,
       "off_menu": false
     },
@@ -2822,7 +2862,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 22.5,
+      "score": 22.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2840,7 +2880,7 @@
       "compare_at_price": 65.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 39.0,
       "off_menu": false
     },
@@ -2862,7 +2902,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 22.5,
+      "score": 22.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2880,7 +2920,7 @@
       "compare_at_price": 155.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 93.0,
       "off_menu": false
     },
@@ -2902,7 +2942,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 22.5,
+      "score": 22.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2920,7 +2960,7 @@
       "compare_at_price": 155.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 93.0,
       "off_menu": false
     },
@@ -2942,7 +2982,7 @@
         "business": true
       },
       "discount_pct": 40,
-      "score": 22.5,
+      "score": 22.8,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -2960,7 +3000,7 @@
       "compare_at_price": 195.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 117.0,
       "off_menu": false
     },
@@ -2982,7 +3022,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 19.4,
+      "score": 19.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -3000,7 +3040,7 @@
       "compare_at_price": 75.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 52.0,
       "off_menu": false
     },
@@ -3022,7 +3062,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 19.4,
+      "score": 19.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -3040,7 +3080,7 @@
       "compare_at_price": 75.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 52.0,
       "off_menu": false
     },
@@ -3062,7 +3102,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 19.4,
+      "score": 19.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -3080,7 +3120,7 @@
       "compare_at_price": 95.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 66.0,
       "off_menu": false
     },
@@ -3102,7 +3142,7 @@
         "business": true
       },
       "discount_pct": 31,
-      "score": 19.4,
+      "score": 19.6,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -3120,48 +3160,8 @@
       "compare_at_price": 35.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 24.0,
-      "off_menu": false
-    },
-    {
-      "id": "shop-blacksmith-store.com-4495747678289",
-      "title": "Deadstock - BDU Ripstop Overshirt - Black",
-      "watch": "Blacksmith Store",
-      "brand": "Deadstock SALE",
-      "size": "Small, Medium",
-      "condition": "New",
-      "price": "42.00 GBP",
-      "price_amount": 42.0,
-      "estimated_total": null,
-      "photo": "https://cdn.shopify.com/s/files/1/1242/5594/products/Fatigue-BDU-Ripstop-jacket-black-6.jpg?v=1580731549",
-      "url": "https://blacksmith-store.com/products/deadstock-bdu-overshirt-black",
-      "seller": {
-        "login": "Blacksmith Store",
-        "profile_url": "",
-        "business": true
-      },
-      "discount_pct": 30,
-      "score": 19.2,
-      "my_size": true,
-      "size_tier": "next",
-      "is_new": false,
-      "is_bargain": true,
-      "bargain_reason": "-30%",
-      "source": "core",
-      "listed_at": null,
-      "condition_badge": "NEW",
-      "category": "electronics",
-      "subcategory": "shops",
-      "price_dropped": false,
-      "price_drop_pct": null,
-      "previous_price": null,
-      "marketplace": "shop",
-      "compare_at_price": 60.0,
-      "at_low": false,
-      "was_price_seen": false,
-      "observations": 75,
-      "typical_price": 42.0,
       "off_menu": false
     },
     {
@@ -3182,7 +3182,7 @@
         "business": true
       },
       "discount_pct": 30,
-      "score": 19.0,
+      "score": 19.2,
       "my_size": true,
       "size_tier": "now",
       "is_new": false,
@@ -3200,7 +3200,7 @@
       "compare_at_price": 89.0,
       "at_low": false,
       "was_price_seen": false,
-      "observations": 34,
+      "observations": 35,
       "typical_price": 62.0,
       "off_menu": false
     }
