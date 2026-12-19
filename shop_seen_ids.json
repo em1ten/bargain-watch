@@ -1,4 +1,4 @@
-{"version":2,"scan":95,"items":{
+{"version":2,"scan":96,"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -12562,7 +12562,6 @@
 "shop-www.peggsandson.com-16000020775292":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
 "shop-www.peggsandson.com-16000021004668":{"first_scan":43,"first_seen":1795528308,"high":17.0,"low":17.0,"prices":[[43,17.0]]},
 "shop-www.peggsandson.com-16000021266812":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
-"shop-www.peggsandson.com-16000021496188":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
 "shop-www.peggsandson.com-16000021594492":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
 "shop-www.peggsandson.com-16000021692796":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
 "shop-www.peggsandson.com-16000021725564":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":18.0,"prices":[[43,18.0]]},
@@ -12684,7 +12683,6 @@
 "shop-www.peggsandson.com-16000110068092":{"first_scan":43,"first_seen":1795528308,"high":500.0,"low":500.0,"prices":[[43,500.0]]},
 "shop-www.peggsandson.com-16000110133628":{"first_scan":43,"first_seen":1795528308,"high":355.0,"low":355.0,"prices":[[43,355.0]]},
 "shop-www.peggsandson.com-16000110330236":{"first_scan":43,"first_seen":1795528308,"high":410.0,"low":410.0,"prices":[[43,410.0]]},
-"shop-www.peggsandson.com-16000112755068":{"first_scan":43,"first_seen":1795528308,"high":275.0,"low":275.0,"prices":[[43,275.0]]},
 "shop-www.peggsandson.com-16000112886140":{"first_scan":43,"first_seen":1795528308,"high":115.0,"low":115.0,"prices":[[43,115.0]]},
 "shop-www.peggsandson.com-16000112951676":{"first_scan":43,"first_seen":1795528308,"high":115.0,"low":115.0,"prices":[[43,115.0]]},
 "shop-www.peggsandson.com-16000113049980":{"first_scan":43,"first_seen":1795528308,"high":115.0,"low":115.0,"prices":[[43,115.0]]},
@@ -13055,7 +13053,6 @@
 "shop-www.peggsandson.com-8833276019001":{"first_scan":43,"first_seen":1795528308,"high":145.0,"low":145.0,"prices":[[43,145.0]]},
 "shop-www.peggsandson.com-8833277985081":{"first_scan":43,"first_seen":1795528308,"high":145.0,"low":145.0,"prices":[[43,145.0]]},
 "shop-www.peggsandson.com-8833279230265":{"first_scan":43,"first_seen":1795528308,"high":145.0,"low":145.0,"prices":[[43,145.0]]},
-"shop-www.peggsandson.com-8833280934201":{"first_scan":43,"first_seen":1795528308,"high":38.0,"low":38.0,"prices":[[43,38.0]]},
 "shop-www.peggsandson.com-8833355415865":{"first_scan":43,"first_seen":1795528308,"high":430.0,"low":430.0,"prices":[[43,430.0]]},
 "shop-www.peggsandson.com-8833355710777":{"first_scan":43,"first_seen":1795528308,"high":430.0,"low":430.0,"prices":[[43,430.0]]},
 "shop-www.peggsandson.com-8833371799865":{"first_scan":43,"first_seen":1795528308,"high":49.0,"low":49.0,"prices":[[43,49.0]]},
@@ -22602,7 +22599,7 @@
 "shop-www.urbanindustry.co.uk-15522774745473":{"first_scan":43,"first_seen":1795528308,"high":171.95,"low":171.95,"prices":[[43,171.95]]},
 "shop-www.urbanindustry.co.uk-15522775761281":{"first_scan":43,"first_seen":1795528308,"high":89.95,"low":89.95,"prices":[[43,89.95]]},
 "shop-www.urbanindustry.co.uk-15522775957889":{"first_scan":43,"first_seen":1795528308,"high":154.95,"low":154.95,"prices":[[43,154.95]]},
-"shop-www.urbanindustry.co.uk-15522776088961":{"first_scan":43,"first_seen":1795528308,"high":180.0,"low":180.0,"prices":[[43,180.0]]},
+"shop-www.urbanindustry.co.uk-15522776088961":{"first_scan":43,"first_seen":1795528308,"high":180.0,"low":159.95,"prices":[[43,180.0],[96,159.95]]},
 "shop-www.urbanindustry.co.uk-15522776187265":{"first_scan":43,"first_seen":1795528308,"high":89.95,"low":89.95,"prices":[[43,89.95]]},
 "shop-www.urbanindustry.co.uk-15522776416641":{"first_scan":43,"first_seen":1795528308,"high":279.95,"low":279.95,"prices":[[43,279.95]]},
 "shop-www.urbanindustry.co.uk-15522776514945":{"first_scan":43,"first_seen":1795528308,"high":434.95,"low":434.95,"prices":[[43,434.95]]},
