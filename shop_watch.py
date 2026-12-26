@@ -36,11 +36,14 @@ Usage:
                                                `sale_collections`)
 """
 
+import html
 import json
 import os
 import re
 import sys
 import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import requests
@@ -118,6 +121,76 @@ def fetch_paginated(url, key, max_pages):
 
 def fetch_products(domain, max_pages=None):
     return fetch_paginated(f"https://{domain}/products.json", "products", max_pages or MAX_PAGES)
+
+
+def fetch_woo_pages(domain, params):
+    """Page through a WooCommerce shop's public product feed."""
+    url = f"https://{domain}/wp-json/wc/store/v1/products"
+    items = []
+    for page in range(1, MAX_PAGES + 1):
+        try:
+            batch = _get_json(url, {**params, "per_page": 100, "page": page})
+        except requests.RequestException as e:
+            return items, False, f"page {page} failed: {e}"
+        if not isinstance(batch, list):
+            return items, False, f"page {page}: unexpected response"
+        items.extend(batch)
+        if len(batch) < 100:
+            return items, False, None
+        time.sleep(PAGE_DELAY)
+    return items, True, None
+
+
+def woo_price(prices, key):
+    value = parse_price((prices or {}).get(key))
+    return None if value is None else value / 10 ** int(prices.get("currency_minor_unit", 2))
+
+
+def fetch_woo_products(domain):
+    """On-sale, in-stock products of a WooCommerce shop, reshaped to look
+    like Shopify's so the rest of the scan needn't care. Sizes are separate
+    "variation" records pointing at their parent product."""
+    live = {"on_sale": "true", "stock_status": "instock"}
+    parents, cut1, err = fetch_woo_pages(domain, {
+        **live, "_fields": "id,name,type,permalink,prices,images,categories,tags"})
+    if err:
+        return [], False, err  # half a list would look like products vanishing
+    time.sleep(PAGE_DELAY)
+    variations, cut2, err = fetch_woo_pages(domain, {
+        **live, "type": "variation", "_fields": "id,parent,variation,prices"})
+    if err:
+        return [], False, err
+
+    sizes = {}
+    for v in variations:
+        sizes.setdefault(v.get("parent"), []).append({
+            "title": html.unescape(re.sub(r"^\s*size:\s*", "", v.get("variation") or "", flags=re.I)),
+            "price": woo_price(v.get("prices"), "price"),
+            "compare_at_price": woo_price(v.get("prices"), "regular_price"),
+        })
+    products = []
+    for p in parents:
+        variants = sizes.get(p.get("id"))
+        if not variants:
+            if p.get("type") != "simple":
+                continue  # no size of it is both reduced and in stock
+            variants = [{"title": "Default Title", "price": woo_price(p.get("prices"), "price"),
+                         "compare_at_price": woo_price(p.get("prices"), "regular_price")}]
+        tags = [html.unescape(t.get("name", "")) for t in p.get("tags") or []]
+        if {"men", "unisex"} & {t.lower() for t in tags}:
+            tags = [t for t in tags if t.lower() != "women"]
+        brand = next((html.unescape(c.get("name", "")) for c in p.get("categories") or []
+                      if "/brands/" in (c.get("link") or "")), "")
+        products.append({
+            "id": p.get("id"),
+            "title": html.unescape(p.get("name") or "").replace("–", "-"),
+            "vendor": brand,
+            "tags": tags,
+            "url": p.get("permalink"),
+            "images": [{"src": i.get("src", "")} for i in (p.get("images") or [])[:1]],
+            "variants": variants,
+        })
+    return products, cut1 or cut2, None
 
 
 def fetch_sale_handles(domain, collection_handles):
@@ -222,7 +295,8 @@ def normalise_size_text(text):
     t = (text or "").lower()
     for pattern, repl in _SIZE_WORDS:
         t = re.sub(pattern, repl, t)
-    return t
+    # "36W/30L" is the same size as "W36 L30"
+    return re.sub(r"\b(\d{2})w(?:\s*/?\s*(\d{2})l)?\b", lambda m: f"w{m[1]}" + (f" l{m[2]}" if m[2] else ""), t)
 
 
 def variant_matches_my_size(variant_title, my_sizes):
@@ -280,12 +354,13 @@ def load_history(path):
 
 
 def save_history(path, history):
+    alerts = json.dumps(history.get("alerts") or {}, sort_keys=True, separators=(",", ":"))
     lines = []
     for item_id in sorted(history["items"]):
         lines.append(json.dumps(item_id) + ":" + json.dumps(history["items"][item_id], sort_keys=True, separators=(",", ":")))
     body = ",\n".join(lines)
     with open(path, "w") as f:
-        f.write('{"version":%d,"scan":%d,"items":{\n%s\n}}\n' % (history["version"], history["scan"], body))
+        f.write('{"version":%d,"scan":%d,"alerts":%s,"items":{\n%s\n}}\n' % (history["version"], history["scan"], alerts, body))
 
 
 def record_price(history, item_id, price, scan, now, bootstrap):
@@ -464,7 +539,7 @@ def build_card(product, domain, shop, entry, scan, now, my_sizes, sale_handles, 
         "price_amount": price,
         "estimated_total": None,  # direct retail - no buyer protection fee
         "photo": photo,
-        "url": f"https://{domain}/products/{handle}",
+        "url": product.get("url") or f"https://{domain}/products/{handle}",
         "seller": {"login": shop["name"], "profile_url": "", "business": True},
         "discount_pct": discount_pct,
         "score": score,
@@ -584,6 +659,72 @@ def notify_ntfy(topic, cards):
         print(f"  ! ntfy push failed: {e}")
 
 
+def uk_now():
+    return datetime.now(ZoneInfo("Europe/London"))
+
+
+def in_sale_season(season, today):
+    return bool(season and today <= season.get("until", ""))
+
+
+def big_discounts(cards, history, min_pct):
+    """Cards in a size worn now, at least min_pct off, that reached the
+    lowest price we've recorded within the last day. "Within the last day"
+    rather than "this scan" so an overnight cut can wait for the morning,
+    without the whole standing clearance rail qualifying."""
+    scan = history["scan"]
+    out = []
+    for c in cards:
+        entry = history["items"].get(c["id"])
+        if not entry or entry.get("sale_alerted") or c.get("size_tier") != "now":
+            continue
+        prices = entry["prices"]
+        cut = len(prices) > 1 and prices[-1][1] < min(p for _s, p in prices[:-1]) - 0.005
+        if cut and scan - prices[-1][0] < 8 and c["discount_pct"] >= min_pct:
+            out.append(c)
+    return sorted(out, key=lambda c: c["score"], reverse=True)
+
+
+def maybe_alert_discounts(topic, cards, history, config, now_uk):
+    cfg = {"min_discount_pct": 50, "max_per_day": 2, **(config.get("shop_alert") or {})}
+    quiet = (config.get("notifications") or {}).get("quiet_hours", [22, 7])
+    start, end = quiet
+    if (start <= now_uk.hour < end) if start < end else (now_uk.hour >= start or now_uk.hour < end):
+        return
+    state = history.setdefault("alerts", {})
+    today = now_uk.date().isoformat()
+    if state.get("day") != today:
+        state.update(day=today, sent=0)
+    picks = big_discounts(cards, history, cfg["min_discount_pct"])
+    if not topic or not picks or state["sent"] >= cfg["max_per_day"]:
+        return
+    top = picks[:6]
+    lines = []
+    for c in top:
+        sign = {"GBP": "£", "USD": "$"}.get(c["price"].split()[-1], "")
+        lines.append(f"{sign}{c['price_amount']:.2f} (was {sign}{c['compare_at_price']:.2f}, -{c['discount_pct']}%) "
+                     f"{c['title'][:60]} - {c['watch']}")
+    if len(picks) > len(top):
+        lines.append(f"…and {len(picks) - len(top)} more")
+    payload = {
+        "topic": topic,
+        "title": "Shop sale: big discount in your size" if len(top) == 1 else f"Shop sales: {len(picks)} big discounts in your size",
+        "message": "\n".join(lines), "priority": 4, "tags": ["shopping"],
+        "click": top[0]["url"] if len(top) == 1 else "https://em1ten.github.io/bargain-watch/",
+        "actions": [{"action": "view", "url": c["url"],
+                     "label": re.sub(r"[,;]", " ", f"{c['price_amount']:.0f} {c['brand'] or c['watch']}")[:24]} for c in top[:3]],
+    }
+    try:
+        requests.post("https://ntfy.sh/", json=payload, timeout=15).raise_for_status()
+    except requests.RequestException as e:
+        print(f"  ! shop sale alert failed: {e}")
+        return
+    state["sent"] += 1
+    for c in top:
+        history["items"][c["id"]]["sale_alerted"] = True
+    print(f"Sent a shop sale alert: {len(top)} of {len(picks)} item(s) ({state['sent']} of {cfg['max_per_day']} today)")
+
+
 # --------------------------------------------------------------------------
 # Helper: discover which collections to use as `sale_collections`
 # --------------------------------------------------------------------------
@@ -630,6 +771,10 @@ def main():
     min_discount_pct = config.get("shop_min_discount_pct", 20)
     next_size_points = config.get("scoring", {}).get("next_size", -10)
     global_exclude_words = global_exclude_words + config.get("clothing_exclude_words", [])
+    season = config.get("shop_sale_season")
+    if in_sale_season(season, uk_now().date().isoformat()):
+        config = {**config, **season}
+        print(f"Sale season settings on until {season['until']}")
     feed_size = config.get("shop_feed_size", 60)
     max_per_brand = config.get("shop_max_per_brand", 2)
     max_per_shop = config.get("shop_max_per_shop", 20)
@@ -650,7 +795,8 @@ def main():
         currency = shop.get("currency", "GBP")
         print(f"Checking (shop): {name} ({domain})")
 
-        products, truncated, err = fetch_products(domain)
+        fetch = fetch_woo_products if shop.get("platform") == "woocommerce" else fetch_products
+        products, truncated, err = fetch(domain)
         print(f"  {len(products)} products fetched")
         if err:
             print(f"  ! {err} - keeping the {len(products)} products already fetched")
@@ -725,6 +871,7 @@ def main():
             alert.append(c)
             entry["alerted"] = True
     notify_ntfy(ntfy_topic, alert)
+    maybe_alert_discounts(ntfy_topic, all_cards, history, config, uk_now())
 
     dashboard = {"generated_at": now, "errors": errors, "feed": feed}
     DOCS_DIR.mkdir(exist_ok=True)

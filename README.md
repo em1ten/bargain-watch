@@ -435,8 +435,9 @@ Top-level:
   must be to count as a "Bargain" (default 0.6, i.e. bottom 60% of the price
   range you already said you'd consider)
 - `feed_size` — how many listings the ranked feed keeps
+- `scan_pause_hours` — no Vinted scans between these UK hours (23:00-06:00)
 - `max_in_feed_default` — most listings any one watch can have in the feed
-  (8); a watch's own `max_in_feed` overrides it
+  (15); a watch's own `max_in_feed` overrides it
 - `scoring` — score weights (see **The ranking**)
 - `notifications` — push threshold, daily push limit, quiet hours, digest
   time and size (see **Notifications**)
@@ -583,7 +584,14 @@ alongside Technology/Games/Music/Football.
 - **Feed mix.** Colour variants of the same product (`Name - Navy`,
   `Name - Olive`) take one slot; at most `shop_max_per_brand` (2) per brand
   within a shop (single-brand shops like Universal Works are exempt);
-  at most `shop_max_per_shop` (15) per shop; `shop_feed_size` (80) overall.
+  at most `shop_max_per_shop` (15) per shop; `shop_feed_size` (80) overall. `shop_sale_season` swaps in bigger limits
+  (250 overall, 5 per brand, 40 per shop) until its `until` date, then stops.
+- **Shop systems.** Shops are read as Shopify unless they set
+  `"platform": "woocommerce"` (The Cream Store). Only their on-sale, in-stock
+  items are read, so their price history starts when something goes on sale.
+- **Sale alerts** (`shop_alert`): items in your current size, 50%+ off and cut
+  within the last day to the lowest price recorded. Each alerts once, at most
+  two alerts a day, none in the quiet hours.
 
 ### Off-menu finds
 
@@ -650,10 +658,16 @@ step 4). Settings are under `notifications` in `config.json`.
   **one** notification, with buttons to open up to three of the listings.
   At most `max_pushes_per_day` (5) a day, and none during `quiet_hours`
   (22:00-07:00 UK); anything held back goes into the digest instead.
-- **Morning digest** (first scan after `digest_hour`, 08:00 UK): the best of
-  everything since the last digest that scored at least `digest_min_score`
-  (70), grouped into Clothing (top 10) and each other section (top 3 each:
-  Baby, Vinyl, Sports, Tech).
+- **Price cuts.** A cut of `drop_push_min_pct` (10%) or more on a new or
+  unworn item in your current size pushes from `drop_push_min_score` (75),
+  within the same daily limit. Without this, nothing found over three days
+  ago could reach 95.
+- **Round-ups** (first scan after each of `digest_hours`, 08:00 and 18:00 UK):
+  the best of everything since the last one that scored at least
+  `digest_min_score` (70), grouped into Clothing (top 20) and each other
+  section (top 3 each: Baby, Vinyl, Sports, Tech).
+- **Blocked alert.** One notification per outage when no Vinted scan has got
+  through for `blocked_alert_hours` (6) daytime hours.
 - Baby, vinyl, sports and tech watches default to
   `digest` (never a push). Set any watch's `notify` to `push`, `digest` or
   `off` to change that.

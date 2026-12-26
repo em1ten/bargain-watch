@@ -332,6 +332,7 @@
     </div>
 
     <div class="count-line">
+      <button class="chip" id="gifts-chip" type="button" aria-pressed="false">Unwanted gifts</button>
       <span id="count"></span>
     </div>
 
@@ -427,7 +428,7 @@ try {
   const v = JSON.parse(localStorage.getItem(VIEW_KEY) || 'null');
   if (v){
     if (typeof v.cat === 'string') activeCategory = v.cat === 'games_music' ? 'music' : (CATS.some(([k]) => k === v.cat) ? v.cat : 'all');
-    if (Array.isArray(v.attrs)) activeAttrs = new Set(v.attrs.filter(a => SHOW.some(([k]) => k === a)));
+    if (Array.isArray(v.attrs)) activeAttrs = new Set(v.attrs.filter(a => SHOW.some(([k]) => k === a) || (a === 'gifts' && activeCategory === 'all')));
     if (typeof v.sort === 'string' && SORTS.some(([k]) => k === v.sort)) sortMode = v.sort;
   }
 } catch {}
@@ -461,6 +462,10 @@ function attrMatches(item, attr){
     case 'is_bargain': return item.is_bargain;
     case 'starred':    return starred.has(item.id);
     case 'my_size':    return item.my_size;
+    // New or unworn, in a size worn now, found in the last 24 hours.
+    case 'gifts':      return (item.condition === 'New with tags' || item.condition === 'New without tags')
+                         && item.my_size && item.size_tier !== 'next'
+                         && item.first_seen > Date.now() / 1000 - 86400;
     case 'off_menu':   return !!item.off_menu;
     default:           return true;
   }
@@ -746,6 +751,10 @@ function syncControls(){
     c.classList.toggle('on', on);
     c.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  const gifts = document.getElementById('gifts-chip');
+  gifts.style.display = activeCategory === 'all' ? '' : 'none';
+  gifts.classList.toggle('on', activeAttrs.has('gifts'));
+  gifts.setAttribute('aria-pressed', activeAttrs.has('gifts') ? 'true' : 'false');
   const n = activeAttrs.size + selectedSizes.size + (selectedBrand ? 1 : 0) + (searchText ? 1 : 0);
   const sb = document.getElementById('search');
   if (sb.value.trim().toLowerCase() !== searchText) sb.value = searchText;
@@ -803,7 +812,12 @@ function populateDynamicControls(){
 
 document.addEventListener('click', (e) => {
   const cat = e.target.closest('[data-cat]');
-  if (cat){ activeCategory = cat.dataset.cat; populateDynamicControls(); update(); return; }
+  if (e.target.closest('#gifts-chip')){
+    if (activeAttrs.has('gifts')) activeAttrs.delete('gifts'); else activeAttrs.add('gifts');
+    update();
+    return;
+  }
+  if (cat){ activeCategory = cat.dataset.cat; if (activeCategory !== 'all') activeAttrs.delete('gifts'); populateDynamicControls(); update(); return; }
   const chip = e.target.closest('#size-chips .chip');
   if (chip){
     const term = chip.dataset.size;

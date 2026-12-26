@@ -287,12 +287,8 @@ API_PATH_CANDIDATES = [
     # naming scheme too (attribute_ids[catalog] instead of catalog_ids) -
     # handled in _build_search_params below, not just a path change.
     "https://api.vinted.co.uk/svc-catalogue/items",
-    # Old paths, kept only as a last-resort fallback - confirmed dead as of
-    # Sept 2026 (404 on every request despite a healthy session), but cost
-    # nothing to try if the new path ever stops working and the old one
-    # somehow comes back.
-    "/api/v2/catalog/items",
-    "/api/v2/items",
+    # The two old www.vinted.co.uk paths were dropped in Dec 2026: dead since
+    # September, and trying them tripled the requests of a blocked scan.
 ]
 
 
@@ -967,10 +963,14 @@ NOTIFY_DEFAULTS = {
     "push_min_score": 95,        # BNWT, just found, at most half your cap (60% if in your size)
     "max_pushes_per_day": 5,     # after this, finds wait for the digest
     "quiet_hours": [22, 7],      # UK time; finds in this window wait for the digest
-    "digest_hour": 8,            # first scan after this (UK time) sends the digest
+    "digest_hours": [8, 18],     # first scan after each of these (UK time) sends a round-up
     "digest_min_score": 70,
-    "digest_per_section": {"Clothing": 10, "other": 3},
+    "digest_per_section": {"Clothing": 20, "other": 3},
+    "drop_push_min_score": 75,   # a price cut on something new/unworn in your size can push from here
+    "drop_push_min_pct": 10,     # ...if it's at least this much cheaper than before
+    "blocked_alert_hours": 6,    # daytime hours with nothing getting through before one alert
 }
+NTFY_MAX_BYTES = 3800  # ntfy turns anything over 4096 bytes into an attachment
 PRIORITY = {"min": 1, "low": 2, "default": 3, "high": 4, "urgent": 5}
 SECTION_NAMES = {"baby": "Baby", "music": "Vinyl", "football": "Sports", "tech": "Tech"}
 
@@ -1022,6 +1022,52 @@ def in_quiet_hours(hour, quiet):
     return start <= hour < end if start < end else (hour >= start or hour < end)
 
 
+def worth_a_push(card, settings):
+    """New finds need push_min_score. Freshness is part of the score, so
+    something found over three days ago can't get there however far the
+    seller cuts the price - a real cut on a new or unworn item in the size
+    worn now has its own, lower bar."""
+    if card.get("size_tier") == "next":  # a size you're not in yet never pushes
+        return False
+    if card["score"] >= settings["push_min_score"]:
+        return True
+    return bool(
+        card.get("price_dropped")
+        and (card.get("price_drop_pct") or 0) >= settings["drop_push_min_pct"]
+        and card.get("size_tier") == "now"
+        and card.get("condition") in ("New with tags", "New without tags")
+        and not card.get("caution_flags")
+        and card["score"] >= settings["drop_push_min_score"]
+    )
+
+
+def daytime_hours_since(then, now, quiet):
+    """Hours between two times, leaving out quiet_hours (UK time)."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/London")
+    step = 600
+    return sum(
+        step for t in range(int(then), int(now), step)
+        if not in_quiet_hours(datetime.fromtimestamp(t, tz).hour, quiet)
+    ) / 3600
+
+
+def maybe_alert_blocked(topic, settings, last_good, now):
+    """One alert per outage, when nothing has got through for a while."""
+    if not last_good or not topic or NOTIFY_STATE.get("blocked_alert_for") == last_good:
+        return
+    if in_quiet_hours(uk_now().hour, settings["quiet_hours"]):
+        return
+    hours = daytime_hours_since(last_good, now, settings["quiet_hours"])
+    if hours < settings["blocked_alert_hours"]:
+        return
+    msg = (f"No Vinted scan has got through for {hours:.0f} daytime hours. The dashboard is showing "
+           "the last good listings, so some may have sold. Shops aren't affected.")
+    print("! " + msg)
+    if notify_ntfy(topic, "Vinted scans are being blocked", msg, click=DASHBOARD_URL, tags=("warning",)):
+        NOTIFY_STATE["blocked_alert_for"] = last_good
+
+
 def format_line(c):
     tags = []
     if c.get("price_dropped") and c.get("previous_price") is not None:
@@ -1032,7 +1078,8 @@ def format_line(c):
         tags.append(c["size"])
     tag_str = f" [{', '.join(tags)}]" if tags else ""
     price = f"£{c['price_amount']:.2f}" if c.get("price_amount") is not None else c.get("price", "")
-    return f"{price} {c['title']}{tag_str} - {c['watch']}"
+    title = c["title"] if len(c["title"]) <= 60 else c["title"][:59].rstrip() + "…"
+    return f"{price} {title}{tag_str} - {c['watch']}"
 
 
 def notify_ntfy(topic, title, message, click=None, priority="default", tags=("shirt",), actions=None):
@@ -1096,12 +1143,33 @@ def queue_for_digest(cards):
         NOTIFY_STATE["queue"] = {str(c["id"]): c for c in best}
 
 
+def digest_text(sections):
+    """The round-up message, lowest-scoring clothing dropped first if it
+    would be too long for one notification."""
+    order = [k for k in ("Clothing",) if sections.get(k)] + sorted(k for k in sections if k != "Clothing")
+    while True:
+        text = "\n\n".join(name + "\n" + "\n".join(format_line(c) for c in sections[name]) for name in order)
+        if len(text.encode("utf-8")) <= NTFY_MAX_BYTES:
+            return text
+        longest = max(order, key=lambda k: len(sections[k]))
+        sections[longest].pop()
+
+
 def maybe_send_digest(topic, settings):
-    """The first scan after digest_hour (UK time) each day sends the best of
-    what was queued, grouped by section, then clears the queue."""
+    """The first scan after each of digest_hours (UK time) sends the best of
+    what was queued since the last one, grouped by section, then clears the
+    queue."""
     now_uk = uk_now()
     today = now_uk.date().isoformat()
-    if now_uk.hour < settings["digest_hour"] or NOTIFY_STATE.get("digest_sent") == today:
+    hours = sorted(settings["digest_hours"])
+    due = [h for h in hours if h <= now_uk.hour]
+    if not due:
+        return
+    slot = f"{today}T{due[-1]:02d}"
+    sent = NOTIFY_STATE.get("digest_sent") or ""
+    if len(sent) == 10:  # saved before there were two a day: that was the first one
+        sent = f"{sent}T{hours[0]:02d}"
+    if sent >= slot:
         return
     queue = list((NOTIFY_STATE.get("queue") or {}).values())
     per_section = settings["digest_per_section"]
@@ -1112,18 +1180,15 @@ def maybe_send_digest(topic, settings):
         bucket = sections.setdefault(name, [])
         if len(bucket) < limit:
             bucket.append(c)
-    picked = sum(len(v) for v in sections.values())
-    if picked:
-        order = ["Clothing"] + sorted(k for k in sections if k != "Clothing")
-        parts = []
-        for name in order:
-            if sections.get(name):
-                parts.append(name + "\n" + "\n".join(format_line(c) for c in sections[name]))
-        print(f"Sending daily digest: {picked} of {len(queue)} queued item(s)")
-        notify_ntfy(topic, f"Vinted digest: {picked} worth a look", "\n\n".join(parts),
+    if sections:
+        text = digest_text(sections)
+        picked = sum(len(s) for s in sections.values())
+        when = "Morning" if due[-1] < 12 else "Evening"
+        print(f"Sending {when.lower()} round-up: {picked} of {len(queue)} queued item(s)")
+        notify_ntfy(topic, f"{when} round-up: {picked} worth a look", text,
                     click=DASHBOARD_URL, tags=("shirt", "calendar"))
     NOTIFY_STATE["queue"] = {}
-    NOTIFY_STATE["digest_sent"] = today
+    NOTIFY_STATE["digest_sent"] = slot
 
 
 def apply_watch_caps(cards, watch_caps):
@@ -1159,16 +1224,21 @@ def merged_scoring(config):
     return scoring
 
 
-def load_previous_feed():
+def load_previous():
+    """(feed, generated_at) of the last scan that got through to Vinted."""
     try:
         with open(DATA_PATH) as f:
-            return json.load(f).get("feed", [])
+            data = json.load(f)
+        return data.get("feed", []), data.get("generated_at")
     except (OSError, ValueError):
-        return []
+        return [], None
 
 
 def main():
     config = load_config()
+    if in_quiet_hours(uk_now().hour, config.get("scan_pause_hours")):
+        print("Overnight pause (scan_pause_hours in config.json) - not scanning.")
+        return
     domain = config.get("domain", "www.vinted.co.uk")
     currency = config.get("currency", "GBP")
     per_page = config.get("max_items_per_watch", 40)
@@ -1193,7 +1263,7 @@ def main():
     now = int(time.time())
     today = today_index(now)
     price_history = load_price_history(SEEN_PATH)
-    previous_feed = load_previous_feed()
+    previous_feed, last_good = load_previous()
     subcategory_defaults = config.get("subcategory_defaults", {})
 
     # Every watch, every scan. This used to alternate half of the digest
@@ -1405,9 +1475,8 @@ def main():
         # Sort this watch's new / price-dropped items into "worth a buzz now"
         # and "worth a line in the morning digest". Sending happens once,
         # after every watch has run.
-        # A size you're not in yet never pushes; it can still make the digest.
         for c in notify_cards:
-            if notify_mode == "push" and c["score"] >= notify_cfg["push_min_score"] and c.get("size_tier") != "next":
+            if notify_mode == "push" and worth_a_push(c, notify_cfg):
                 push_candidates.append(c)
             elif notify_mode != "off" and c["score"] >= notify_cfg["digest_min_score"]:
                 digest_candidates.append(c)
@@ -1438,6 +1507,8 @@ def main():
             digest_candidates.extend(push_candidates)
     queue_for_digest(digest_candidates)
     maybe_send_digest(ntfy_topic, notify_cfg)
+    if not scanned:
+        maybe_alert_blocked(ntfy_topic, notify_cfg, last_good, now)
 
     for c in all_cards:  # everything found in this scan's results
         c["last_seen"] = now
