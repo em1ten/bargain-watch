@@ -1,4 +1,4 @@
-{"version":2,"scan":121,"alerts":{"day":"2026-12-26","sent":2},"items":{
+{"version":2,"scan":122,"alerts":{"day":"2026-12-26","sent":2},"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0],[108,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -79,7 +79,6 @@
 "shop-andsons.co.uk-15429806489987":{"first_scan":1,"first_seen":null,"high":70.0,"low":70.0,"prices":[[1,70.0]]},
 "shop-andsons.co.uk-15439142125955":{"first_scan":1,"first_seen":null,"high":90.0,"low":75.0,"prices":[[1,90.0],[48,75.0]]},
 "shop-andsons.co.uk-15473065066883":{"first_scan":1,"first_seen":null,"high":70.0,"low":70.0,"prices":[[1,70.0]]},
-"shop-andsons.co.uk-15480790090115":{"first_scan":1,"first_seen":null,"high":45.0,"low":35.0,"prices":[[1,45.0],[26,40.0],[48,35.0]]},
 "shop-andsons.co.uk-15480802673027":{"first_scan":1,"first_seen":null,"high":40.0,"low":35.0,"prices":[[1,40.0],[48,35.0]]},
 "shop-andsons.co.uk-15483082539395":{"first_scan":80,"first_seen":1797141534,"high":45.0,"low":45.0,"prices":[[80,45.0]]},
 "shop-andsons.co.uk-15485314040195":{"first_scan":2,"first_seen":1794319837,"high":55.0,"low":45.0,"prices":[[2,55.0],[26,45.0],[60,55.0]]},
@@ -10550,7 +10549,6 @@
 "shop-thecreamstore.com-283260":{"first_scan":119,"first_seen":1798311064,"high":60.0,"low":60.0,"prices":[[119,60.0]]},
 "shop-thecreamstore.com-283321":{"first_scan":119,"first_seen":1798311064,"high":62.5,"low":62.5,"prices":[[119,62.5]]},
 "shop-thecreamstore.com-283406":{"first_scan":119,"first_seen":1798311064,"high":70.0,"low":70.0,"prices":[[119,70.0]]},
-"shop-thecreamstore.com-283415":{"first_scan":119,"first_seen":1798311064,"high":67.5,"low":67.5,"prices":[[119,67.5]]},
 "shop-thecreamstore.com-283458":{"first_scan":119,"first_seen":1798311064,"high":52.5,"low":52.5,"prices":[[119,52.5]]},
 "shop-thecreamstore.com-283991":{"first_scan":119,"first_seen":1798311064,"high":112.0,"low":112.0,"prices":[[119,112.0]]},
 "shop-thecreamstore.com-284098":{"first_scan":119,"first_seen":1798311064,"high":76.0,"low":76.0,"prices":[[119,76.0]]},
@@ -13325,7 +13323,6 @@
 "shop-www.peggsandson.com-14863224865148":{"first_scan":43,"first_seen":1795528308,"high":185.0,"low":148.0,"prices":[[43,185.0],[112,148.0]]},
 "shop-www.peggsandson.com-15060871577980":{"first_scan":43,"first_seen":1795528308,"high":10.0,"low":10.0,"prices":[[43,10.0]]},
 "shop-www.peggsandson.com-15060873609596":{"first_scan":43,"first_seen":1795528308,"high":10.0,"low":10.0,"prices":[[43,10.0]]},
-"shop-www.peggsandson.com-15060873675132":{"first_scan":43,"first_seen":1795528308,"high":12.5,"low":12.5,"prices":[[43,12.5]]},
 "shop-www.peggsandson.com-15060874035580":{"first_scan":43,"first_seen":1795528308,"high":13.0,"low":13.0,"prices":[[43,13.0]]},
 "shop-www.peggsandson.com-15060875018620":{"first_scan":43,"first_seen":1795528308,"high":13.0,"low":13.0,"prices":[[43,13.0]]},
 "shop-www.peggsandson.com-15102415864188":{"first_scan":43,"first_seen":1795528308,"high":55.0,"low":55.0,"prices":[[43,55.0]]},
@@ -13406,7 +13403,6 @@
 "shop-www.peggsandson.com-15226216710524":{"first_scan":43,"first_seen":1795528308,"high":125.0,"low":100.0,"prices":[[43,125.0],[112,100.0]]},
 "shop-www.peggsandson.com-15226251313532":{"first_scan":43,"first_seen":1795528308,"high":450.0,"low":360.0,"prices":[[43,450.0],[112,360.0]]},
 "shop-www.peggsandson.com-15233157529980":{"first_scan":43,"first_seen":1795528308,"high":25.0,"low":20.0,"prices":[[43,25.0],[112,20.0]]},
-"shop-www.peggsandson.com-15233167917436":{"first_scan":43,"first_seen":1795528308,"high":15.0,"low":12.0,"prices":[[43,15.0],[112,12.0]]},
 "shop-www.peggsandson.com-15233173815676":{"first_scan":43,"first_seen":1795528308,"high":20.0,"low":16.0,"prices":[[43,20.0],[112,16.0]]},
 "shop-www.peggsandson.com-15233174471036":{"first_scan":43,"first_seen":1795528308,"high":10.0,"low":8.0,"prices":[[43,10.0],[112,8.0]]},
 "shop-www.peggsandson.com-15233176666492":{"first_scan":43,"first_seen":1795528308,"high":18.0,"low":12.6,"prices":[[43,18.0],[112,12.6]]},
