@@ -355,9 +355,9 @@
   "shop_sale_season": { "until": "2027-01-31", "shop_feed_size": 250, "shop_max_per_brand": 5, "shop_max_per_shop": 40 },
   "_shop_alert_note": "Phone alert for shop items in your current size, at least min_discount_pct off and newly at the lowest price recorded. Each item alerts once; at most max_per_day alerts a day, none in the Vinted quiet_hours.",
   "_shop_grooming_note": "Shops with \"section\": \"grooming\" are the brands' own sites, so nothing on them can be fake. They ignore clothing sizes, have their own limits and show under Grooming.",
-  "shop_grooming_feed_size": 100,
-  "shop_grooming_max_per_shop": 25,
-  "shop_grooming_exclude": ["basket", "gift box", "gift card", "drawstring", "wash bag", "test product", "e-gift"],
+  "shop_grooming_feed_size": 120,
+  "shop_grooming_max_per_shop": 20,
+  "shop_grooming_exclude": ["basket", "gift box", "gift card", "advent", "drawstring", "wash bag", "test product", "e-gift"],
   "shop_alert": { "min_discount_pct": 50, "max_per_day": 2 },
 
   "shop_watches": [
