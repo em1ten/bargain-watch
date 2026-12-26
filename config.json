@@ -41,7 +41,7 @@
   "_tech_note": "Adding a tech item is a one-liner: { \"name\": \"...\", \"search_text\": \"...\", \"rrp\": <retail>, \"subcategory\": \"tech\" }. Everything below is inherited automatically, so no protection can be forgotten. price_to is computed from rrp if omitted. Override any field per watch (e.g. tighter allowed_conditions for something you only want sealed); 'exclude' merges with the defaults rather than replacing them.",
   "subcategory_defaults": {
     "grooming": {
-      "_comment": "Toiletries, candles and home scent: everyday brands people get as gifts. Unused only. No designer names, and no perfume from any brand - perfume is 87% of the fake beauty products seized at the UK border in 2026. catalog_ids is blank because these are spread over several Vinted categories; the brand tag does the filtering.",
+      "_comment": "Toiletries, candles and home scent: everyday brands people get as gifts. Unused only. No designer names, and no perfume from any brand (also left out after finding confirmed fakes: Clarins, Clinique, Aesop, Kiehl's) - perfume is 87% of the fake beauty products seized at the UK border in 2026. catalog_ids is blank because these are spread over several Vinted categories; the brand tag does the filtering.",
       "category": "electronics",
       "subcategory": "grooming",
       "catalog_ids": "",
@@ -342,7 +342,11 @@
     { "name": "Horace", "search_text": "horace", "price_to": 12, "subcategory": "grooming", "catalog_ids": "139", "brand_match": ["Horace"] },
     { "name": "Cowshed", "search_text": "cowshed", "price_to": 12, "subcategory": "grooming", "brand_match": ["Cowshed"] },
     { "name": "This Works", "search_text": "this works sleep", "price_to": 12, "subcategory": "grooming", "brand_match": ["This Works"] },
-    { "name": "Malin + Goetz", "search_text": "malin goetz", "price_to": 18, "subcategory": "grooming", "brand_match": ["Malin + Goetz", "Malin+Goetz", "Malin & Goetz", "Malin Goetz"] }
+    { "name": "Malin + Goetz", "search_text": "malin goetz", "price_to": 18, "subcategory": "grooming", "brand_match": ["Malin + Goetz", "Malin+Goetz", "Malin & Goetz", "Malin Goetz"] },
+    { "name": "Molton Brown", "search_text": "molton brown", "price_to": 15, "subcategory": "grooming", "brand_match": ["Molton Brown"] },
+    { "name": "The White Company", "search_text": "white company candle", "price_to": 15, "subcategory": "grooming", "brand_match": ["White Company"], "require_title_any": ["candle", "candles", "diffuser", "room spray", "home spray", "hand wash", "hand cream", "hand lotion", "body wash", "shower gel"] },
+    { "name": "L'Occitane", "search_text": "l'occitane", "price_to": 12, "subcategory": "grooming", "brand_match": ["L'Occitane"] },
+    { "name": "Elemis", "search_text": "elemis", "price_to": 25, "subcategory": "grooming", "brand_match": ["Elemis"] }
   ],
 
   "_shop_note": "Shops: only products marked down by at least shop_min_discount_pct, and (with shop_require_my_size) only if a marked-down size in stock is one of my_sizes or next_sizes - next sizes rank lower and never alert. One-size products always count.",
