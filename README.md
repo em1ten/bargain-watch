@@ -586,6 +586,11 @@ alongside Technology/Games/Music/Football.
   within a shop (single-brand shops like Universal Works are exempt);
   at most `shop_max_per_shop` (15) per shop; `shop_feed_size` (80) overall. `shop_sale_season` swaps in bigger limits
   (250 overall, 5 per brand, 40 per shop) until its `until` date, then stops.
+- **Grooming tab.** Mixes two sources: unused items on Vinted from everyday
+  brands (NEOM, Rituals, Horace, Cowshed, This Works, Malin + Goetz) and sales
+  on brands' own sites (`"section": "grooming"` in `shop_watches`). To limit
+  fakes: no designer brands, no perfume, the brand tag must match, and a seller
+  with five or more of these in one scan is flagged as a bulk seller.
 - **Shop systems.** Shops are read as Shopify unless they set
   `"platform": "woocommerce"` (The Cream Store). Only their on-sale, in-stock
   items are read, so their price history starts when something goes on sale.

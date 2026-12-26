@@ -20,7 +20,7 @@
     "quiet_hours": [22, 7],
     "digest_hours": [8, 18],
     "digest_min_score": 70,
-    "digest_per_section": { "Clothing": 20, "other": 3 },
+    "digest_per_section": { "Clothing": 20, "Grooming": 5, "other": 3 },
     "drop_push_min_score": 75,
     "drop_push_min_pct": 10,
     "blocked_alert_hours": 6
@@ -40,6 +40,19 @@
 
   "_tech_note": "Adding a tech item is a one-liner: { \"name\": \"...\", \"search_text\": \"...\", \"rrp\": <retail>, \"subcategory\": \"tech\" }. Everything below is inherited automatically, so no protection can be forgotten. price_to is computed from rrp if omitted. Override any field per watch (e.g. tighter allowed_conditions for something you only want sealed); 'exclude' merges with the defaults rather than replacing them.",
   "subcategory_defaults": {
+    "grooming": {
+      "_comment": "Toiletries, candles and home scent: everyday brands people get as gifts. Unused only. No designer names, and no perfume from any brand - perfume is 87% of the fake beauty products seized at the UK border in 2026. catalog_ids is blank because these are spread over several Vinted categories; the brand tag does the filtering.",
+      "category": "electronics",
+      "subcategory": "grooming",
+      "catalog_ids": "",
+      "require_brand_match": true,
+      "strict_brand": true,
+      "notify": "digest",
+      "max_in_feed": 20,
+      "allowed_conditions": ["New with tags", "New without tags"],
+      "exclude": ["parfum", "perfume", "cologne", "fragrance mist", "aftershave", "empty", "empties", "part used", "partially used", "half used", "used once", "used twice", "been opened", "box only", "empty box", "just the box", "gift bag", "paper bag", "carrier bag", "advent calendar box"],
+      "exclude_words": ["edp", "edt", "extrait", "oud", "tester", "sample", "sachet", "dupe", "inspired", "vessel", "bag", "burnt", "voucher", "gift card"]
+    },
     "music": {
       "_comment": "Merch, fakes and bits that turn up in the music categories. Whole-word matched, like global_exclude_words.",
       "exclude_words": ["tattoo", "artwork", "wall art", "art print", "poster", "canvas", "framed", "frame", "booklet", "programme", "lunchbox", "lunch box", "mini brands", "keyring", "keychain", "mug", "clock", "coaster", "slipmat", "t-shirt", "tee", "shirt", "hoodie", "custom", "custom made", "bootleg", "unofficial", "fan made", "sleeve only", "cover only", "no vinyl"]
@@ -322,7 +335,14 @@
     { "name": "England Retro Shirt", "require_title_any": ["england"], "search_text": "england retro football shirt", "newest_first": true, "price_to": 35, "catalog_ids": "5", "require_brand_match": false, "category": "electronics", "subcategory": "football", "size_category": "tops", "exclude_ignore": ["replica"], "exclude": ["new england"], "exclude_words": ["basketball", "nba", "nfl", "american football", "super bowl", "afl", "nhl", "hockey", "mlb", "baseball", "cricket", "rugby", "golf", "jacket", "bomber", "coat", "tracksuit", "track top", "sweatshirt", "hoodie", "shorts", "joggers", "scarf", "hat", "cap", "programme", "ticket", "mug", "badge", "poster"], "max_in_feed": 10 },
     { "name": "Retro Football Shirts", "require_title_any": ["shirt", "jersey", "top", "kit"], "search_text": "retro football shirt vintage", "price_to": 35, "catalog_ids": "5", "require_brand_match": false, "category": "electronics", "subcategory": "football", "size_category": "tops", "exclude_ignore": ["replica"], "exclude_words": ["basketball", "nba", "nfl", "american football", "super bowl", "afl", "nhl", "hockey", "mlb", "baseball", "cricket", "rugby", "golf", "jacket", "bomber", "coat", "tracksuit", "track top", "sweatshirt", "hoodie", "shorts", "joggers", "scarf", "hat", "cap", "programme", "ticket", "mug", "badge", "poster", "t-shirt", "tee", "polo", "singlet"], "max_in_feed": 15 },
     { "name": "Retro Sports Jerseys", "require_title_any": ["jersey", "swingman", "throwback", "shirt"], "search_text": "mitchell & ness jersey", "price_to": 45, "rrp": 120, "catalog_ids": "5", "require_brand_match": true, "brand_match": ["Mitchell & Ness"], "category": "electronics", "subcategory": "football", "size_category": "tops", "exclude_ignore": ["replica"], "exclude": ["rugby"], "exclude_words": ["shorts", "joggers", "hoodie", "sweatshirt", "t-shirt", "tee", "backpack", "bag", "scarf", "women", "womens", "kids", "youth"], "max_in_feed": 10 },
-    { "name": "Retro Sports Caps", "search_text": "new era cap", "price_to": 8, "rrp": 30, "catalog_ids": "5", "require_brand_match": true, "brand_match": ["New Era"], "category": "electronics", "subcategory": "football", "exclude_ignore": ["replica"], "exclude_words": ["bucket", "bucket hat", "fishing", "trucker", "beanie", "bobble", "visor", "kids", "boys", "girls", "junior", "youth", "women", "womens"], "allowed_conditions": ["New with tags", "New without tags"], "max_in_feed": 5 }
+    { "name": "Retro Sports Caps", "search_text": "new era cap", "price_to": 8, "rrp": 30, "catalog_ids": "5", "require_brand_match": true, "brand_match": ["New Era"], "category": "electronics", "subcategory": "football", "exclude_ignore": ["replica"], "exclude_words": ["bucket", "bucket hat", "fishing", "trucker", "beanie", "bobble", "visor", "kids", "boys", "girls", "junior", "youth", "women", "womens"], "allowed_conditions": ["New with tags", "New without tags"], "max_in_feed": 5 },
+
+    { "name": "NEOM", "search_text": "neom", "price_to": 25, "subcategory": "grooming", "brand_match": ["NEOM"], "max_in_feed": 30 },
+    { "name": "Rituals", "search_text": "rituals", "price_to": 15, "subcategory": "grooming", "brand_match": ["Rituals"] },
+    { "name": "Horace", "search_text": "horace", "price_to": 12, "subcategory": "grooming", "catalog_ids": "139", "brand_match": ["Horace"] },
+    { "name": "Cowshed", "search_text": "cowshed", "price_to": 12, "subcategory": "grooming", "brand_match": ["Cowshed"] },
+    { "name": "This Works", "search_text": "this works sleep", "price_to": 12, "subcategory": "grooming", "brand_match": ["This Works"] },
+    { "name": "Malin + Goetz", "search_text": "malin goetz", "price_to": 18, "subcategory": "grooming", "brand_match": ["Malin + Goetz", "Malin+Goetz", "Malin & Goetz", "Malin Goetz"] }
   ],
 
   "_shop_note": "Shops: only products marked down by at least shop_min_discount_pct, and (with shop_require_my_size) only if a marked-down size in stock is one of my_sizes or next_sizes - next sizes rank lower and never alert. One-size products always count.",
@@ -334,6 +354,10 @@
   "_shop_sale_season_note": "Until the end of this date these replace the settings of the same name, to show more of the January sales. It switches itself off afterwards.",
   "shop_sale_season": { "until": "2027-01-31", "shop_feed_size": 250, "shop_max_per_brand": 5, "shop_max_per_shop": 40 },
   "_shop_alert_note": "Phone alert for shop items in your current size, at least min_discount_pct off and newly at the lowest price recorded. Each item alerts once; at most max_per_day alerts a day, none in the Vinted quiet_hours.",
+  "_shop_grooming_note": "Shops with \"section\": \"grooming\" are the brands' own sites, so nothing on them can be fake. They ignore clothing sizes, have their own limits and show under Grooming.",
+  "shop_grooming_feed_size": 100,
+  "shop_grooming_max_per_shop": 25,
+  "shop_grooming_exclude": ["basket", "gift box", "gift card", "drawstring", "wash bag", "test product", "e-gift"],
   "shop_alert": { "min_discount_pct": 50, "max_per_day": 2 },
 
   "shop_watches": [
@@ -349,6 +373,12 @@
     { "name": "Service Works", "domain": "serviceworks.xyz" },
     { "name": "Peggs & Son", "domain": "www.peggsandson.com" },
     { "name": "Urban Industry", "domain": "www.urbanindustry.co.uk" },
-    { "name": "The Cream Store", "domain": "thecreamstore.com", "platform": "woocommerce" }
+    { "name": "The Cream Store", "domain": "thecreamstore.com", "platform": "woocommerce" },
+    { "name": "NEOM", "domain": "www.neomwellbeing.com", "section": "grooming" },
+    { "name": "Cowshed", "domain": "www.cowshed.com", "section": "grooming" },
+    { "name": "This Works", "domain": "www.thisworks.com", "section": "grooming" },
+    { "name": "Murdock London", "domain": "murdocklondon.com", "section": "grooming" },
+    { "name": "Bulldog", "domain": "uk.bulldogskincare.com", "section": "grooming" },
+    { "name": "Scottish Fine Soaps", "domain": "www.scottishfinesoaps.com", "section": "grooming" }
   ]
 }

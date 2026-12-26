@@ -972,7 +972,7 @@ NOTIFY_DEFAULTS = {
 }
 NTFY_MAX_BYTES = 3800  # ntfy turns anything over 4096 bytes into an attachment
 PRIORITY = {"min": 1, "low": 2, "default": 3, "high": 4, "urgent": 5}
-SECTION_NAMES = {"baby": "Baby", "music": "Vinyl", "football": "Sports", "tech": "Tech"}
+SECTION_NAMES = {"baby": "Baby", "music": "Vinyl", "football": "Sports", "tech": "Tech", "grooming": "Grooming"}
 
 
 def notify_settings(config):
@@ -1602,6 +1602,21 @@ def main():
         for c in seller_cards:
             c["score"] -= scoring["caution_flag_penalty"]
             c["caution_flags"].append(f"Seller has {len(seller_cards)} caution listings this scan")
+
+    # Someone clearing presents has a few of these, not a stockroom. A seller
+    # with five or more in one scan is reselling, which is where the fake
+    # risk is, so say so and rank them below everyone else.
+    grooming_by_seller = {}
+    for c in unique.values():
+        if c.get("subcategory") == "grooming":
+            c["caution_flags"] = [f for f in c.get("caution_flags") or [] if not f.startswith("Bulk seller")]
+            seller_key = (c.get("seller") or {}).get("id") or (c.get("seller") or {}).get("login")
+            if seller_key:
+                grooming_by_seller.setdefault(seller_key, []).append(c)
+    for seller_cards in grooming_by_seller.values():
+        if len(seller_cards) >= 5:
+            for c in seller_cards:
+                c["caution_flags"].append(f"Bulk seller ({len(seller_cards)} listed)")
 
     # Per-watch cap so one prolific brand can't fill the feed (Acne Studios
     # had 19 of the 150 clothing slots). max_in_feed on a watch overrides it.

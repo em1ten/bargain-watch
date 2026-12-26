@@ -389,7 +389,7 @@ let searchText = '';
 
 const CATS = [
   ['all', 'Clothing'], ['tech', 'Tech'], ['music', 'Vinyl'],
-  ['football', 'Sports'], ['baby', 'Baby'], ['shops', 'Shops']
+  ['football', 'Sports'], ['baby', 'Baby'], ['grooming', 'Grooming'], ['shops', 'Shops']
 ];
 const SHOW = [
   ['since_visit', 'New since last visit'],
@@ -478,6 +478,7 @@ function cardMatches(item){
   else if (activeCategory === 'football') categoryMatch = isElectronics && item.subcategory === 'football';
   else if (activeCategory === 'baby') categoryMatch = isElectronics && item.subcategory === 'baby';
   else if (activeCategory === 'tech') categoryMatch = isElectronics && item.subcategory === 'tech';
+  else if (activeCategory === 'grooming') categoryMatch = isElectronics && item.subcategory === 'grooming';
   else if (activeCategory === 'shops') categoryMatch = isElectronics && item.subcategory === 'shops';
   else if (isElectronics) categoryMatch = false; // every other view is clothing-only
   else categoryMatch = true;
@@ -588,7 +589,7 @@ function buildRow(item){
   }
   const bits = [];
   let label = item.watch || item.brand || '';
-  if (item.marketplace === 'shop') label += ' · retail';
+  if (item.marketplace === 'shop') label += item.subcategory === 'grooming' ? ' · official shop' : ' · retail';
   if (label) bits.push(label);
   if (item.first_seen) bits.push('found ' + ago(item.first_seen));
   if ((item.unseen || item.gone) && item.last_seen) bits.push('last seen ' + ago(item.last_seen));
@@ -617,7 +618,7 @@ function buildRow(item){
   const actions = el('div', 'actions');
   const compare = document.createElement('a');
   const queryBits = [item.brand || item.watch, item.title].filter(Boolean).join(' ').slice(0, 100);
-  if (item.subcategory === 'music' || item.subcategory === 'tech'){
+  if (item.subcategory === 'music' || item.subcategory === 'tech' || item.subcategory === 'grooming'){
     compare.href = 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(queryBits);
     compare.textContent = 'Compare prices →';
   } else {

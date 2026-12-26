@@ -267,6 +267,13 @@ def in_scope(product, global_exclude, global_exclude_words=None, keep_phrases=No
     return not is_womens_product(product)
 
 
+def grooming_in_scope(product, exclude):
+    """The clothing filters (no bags, no women's) don't suit candles and
+    shower gel, so these shops only drop their own list of extras."""
+    title = (product.get("title") or "").lower()
+    return not any(term.lower() in title for term in exclude)
+
+
 def flatten_sizes(my_sizes_config, skip=("baby",)):
     """Every adult size term from my_sizes. Baby sizes are left out: "80" or
     "92" there are centimetres for a baby, not a size on a menswear shop."""
@@ -793,6 +800,7 @@ def main():
         name = shop["name"]
         domain = shop["domain"]
         currency = shop.get("currency", "GBP")
+        grooming = shop.get("section") == "grooming"
         print(f"Checking (shop): {name} ({domain})")
 
         fetch = fetch_woo_products if shop.get("platform") == "woocommerce" else fetch_products
@@ -820,7 +828,10 @@ def main():
         skipped = 0
         for product in products:
             try:
-                if not in_scope(product, global_exclude, global_exclude_words, exclude_words_keep):
+                if grooming:
+                    if not grooming_in_scope(product, config.get("shop_grooming_exclude", [])):
+                        continue
+                elif not in_scope(product, global_exclude, global_exclude_words, exclude_words_keep):
                     continue
                 price = current_price(product)
                 if price is None:
@@ -829,10 +840,12 @@ def main():
                 present.add(item_id)
                 vendors.add((product.get("vendor") or "").strip().lower())
                 entry = record_price(history, item_id, price, scan, now, bootstrap)
-                card = build_card(product, domain, shop, entry, scan, now, my_sizes, sale_handles, currency,
-                                  next_sizes=next_sizes, require_my_size=require_my_size,
+                card = build_card(product, domain, shop, entry, scan, now, set() if grooming else my_sizes, sale_handles, currency,
+                                  next_sizes=None if grooming else next_sizes,
+                                  require_my_size=require_my_size and not grooming,
                                   min_discount_pct=min_discount_pct, next_size_points=next_size_points)
                 if card:
+                    card["subcategory"] = shop.get("section", "shops")
                     marked_down += 1
                     shop_cards.append(card)
             except Exception as e:  # one malformed product must not sink the shop
@@ -858,9 +871,13 @@ def main():
         all_cards.extend(shop_cards)
         time.sleep(PAGE_DELAY)
 
+    grooming_cards = [c for c in all_cards if c["subcategory"] == "grooming"]
+    all_cards = [c for c in all_cards if c["subcategory"] != "grooming"]
     feed = build_feed(all_cards, feed_size=feed_size, min_per_shop=5,
                       max_per_brand=max_per_brand, single_brand_shops=single_brand_shops,
                       max_per_shop=max_per_shop)
+    feed += build_feed(grooming_cards, feed_size=config.get("shop_grooming_feed_size", 100), min_per_shop=5,
+                       max_per_brand=None, max_per_shop=config.get("shop_grooming_max_per_shop", 25))
 
     # One-off alert for off-menu + your size + at its lowest. `alerted` is
     # stored on the item's history line so the same item only pings once.
