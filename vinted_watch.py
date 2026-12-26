@@ -273,6 +273,13 @@ def resolve_watch(watch, subcategory_defaults=None):
                 merged.extend(v for v in default_value if v not in merged)
                 resolved[key] = merged
 
+    # Lets one watch drop named terms from its category's exclude lists (M&S
+    # own-brand perfume is fine, while the rest of Grooming excludes perfume).
+    allow = set(resolved.get("exclude_allow", []))
+    if allow:
+        for key in ("exclude", "exclude_words"):
+            resolved[key] = [term for term in resolved.get(key, []) if term not in allow]
+
     if not resolved.get("price_to") and resolved.get("rrp"):
         resolved["price_to"] = suggested_price_to(resolved["rrp"])
         print(f"  no price_to set for {watch['name']} - using computed cap £{resolved['price_to']} (from rrp £{resolved['rrp']})")

@@ -41,7 +41,7 @@
   "_tech_note": "Adding a tech item is a one-liner: { \"name\": \"...\", \"search_text\": \"...\", \"rrp\": <retail>, \"subcategory\": \"tech\" }. Everything below is inherited automatically, so no protection can be forgotten. price_to is computed from rrp if omitted. Override any field per watch (e.g. tighter allowed_conditions for something you only want sealed); 'exclude' merges with the defaults rather than replacing them.",
   "subcategory_defaults": {
     "grooming": {
-      "_comment": "Toiletries, candles and home scent: everyday brands people get as gifts. Unused only. No designer names, and no perfume from any brand (also left out after finding confirmed fakes: Clarins, Clinique, Aesop, Kiehl's) - perfume is 87% of the fake beauty products seized at the UK border in 2026. catalog_ids is blank because these are spread over several Vinted categories; the brand tag does the filtering.",
+      "_comment": "Toiletries, candles and home scent: everyday brands people get as gifts. Unused only. No designer names, and no perfume from any brand except M&S own-brand (also left out after finding confirmed fakes: Clarins, Clinique, Aesop, Kiehl's) - perfume is 87% of the fake beauty products seized at the UK border in 2026. catalog_ids is blank because these are spread over several Vinted categories; the brand tag does the filtering.",
       "category": "electronics",
       "subcategory": "grooming",
       "catalog_ids": "",
@@ -347,7 +347,8 @@
     { "name": "The White Company", "search_text": "white company candle", "price_to": 15, "subcategory": "grooming", "brand_match": ["White Company"], "require_title_any": ["candle", "candles", "diffuser", "room spray", "home spray", "hand wash", "hand cream", "hand lotion", "body wash", "shower gel"] },
     { "name": "L'Occitane", "search_text": "l'occitane", "price_to": 12, "subcategory": "grooming", "brand_match": ["L'Occitane"] },
     { "name": "Elemis", "search_text": "elemis", "price_to": 25, "subcategory": "grooming", "brand_match": ["Elemis"] },
-    { "name": "M&S Apothecary", "search_text": "m&s apothecary", "price_to": 12, "subcategory": "grooming", "brand_match": ["Marks & Spencer", "Marks and Spencer", "M&S"], "require_title_any": ["apothecary", "warmth candle", "warmth diffuser", "warmth reed", "warmth mini", "warmth scent"] }
+    { "name": "M&S Apothecary", "search_text": "m&s apothecary", "price_to": 12, "subcategory": "grooming", "brand_match": ["Marks & Spencer", "Marks and Spencer", "M&S"], "require_title_any": ["apothecary", "warmth candle", "warmth diffuser", "warmth reed", "warmth mini", "warmth scent"], "exclude_allow": ["parfum", "perfume", "cologne", "fragrance mist", "aftershave", "edp", "edt", "extrait", "oud"] },
+    { "name": "M&S Fragrance", "search_text": "m&s perfume", "price_to": 8, "subcategory": "grooming", "brand_match": ["Marks & Spencer", "Marks and Spencer", "M&S"], "require_title_any": ["perfume", "parfum", "edp", "edt", "eau de toilette", "aftershave", "cologne", "fragrance"], "exclude_allow": ["parfum", "perfume", "cologne", "fragrance mist", "aftershave", "edp", "edt", "extrait", "oud"] }
   ],
 
   "_shop_note": "Shops: only products marked down by at least shop_min_discount_pct, and (with shop_require_my_size) only if a marked-down size in stock is one of my_sizes or next_sizes - next sizes rank lower and never alert. One-size products always count.",
