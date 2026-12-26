@@ -1,4 +1,4 @@
-{"version":2,"scan":120,"alerts":{"day":"2026-12-26","sent":2},"items":{
+{"version":2,"scan":121,"alerts":{"day":"2026-12-26","sent":2},"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0],[108,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -12956,7 +12956,6 @@
 "shop-weekendoffender.com-7267590963243":{"first_scan":43,"first_seen":1795528308,"high":60.0,"low":60.0,"prices":[[43,60.0]]},
 "shop-www.cowshed.com-14903242424703":{"first_scan":120,"first_seen":1798311826,"high":90.0,"low":90.0,"prices":[[120,90.0]]},
 "shop-www.cowshed.com-14959590474111":{"first_scan":120,"first_seen":1798311826,"high":150.0,"low":150.0,"prices":[[120,150.0]]},
-"shop-www.cowshed.com-15256367432063":{"first_scan":120,"first_seen":1798311826,"high":162.5,"low":162.5,"prices":[[120,162.5]]},
 "shop-www.cowshed.com-15289370968447":{"first_scan":120,"first_seen":1798311826,"high":48.0,"low":48.0,"prices":[[120,48.0]]},
 "shop-www.cowshed.com-15297458962815":{"first_scan":120,"first_seen":1798311826,"high":90.0,"low":90.0,"prices":[[120,90.0]]},
 "shop-www.cowshed.com-15376826925439":{"first_scan":120,"first_seen":1798311826,"high":63.0,"low":63.0,"prices":[[120,63.0]]},
@@ -13009,7 +13008,6 @@
 "shop-www.cowshed.com-15730905645439":{"first_scan":120,"first_seen":1798311826,"high":88.48,"low":88.48,"prices":[[120,88.48]]},
 "shop-www.cowshed.com-15784969175423":{"first_scan":120,"first_seen":1798311826,"high":30.0,"low":30.0,"prices":[[120,30.0]]},
 "shop-www.cowshed.com-15826016141695":{"first_scan":120,"first_seen":1798311826,"high":55.2,"low":55.2,"prices":[[120,55.2]]},
-"shop-www.cowshed.com-15857135354239":{"first_scan":120,"first_seen":1798311826,"high":209.3,"low":209.3,"prices":[[120,209.3]]},
 "shop-www.cowshed.com-15857408016767":{"first_scan":120,"first_seen":1798311826,"high":20.0,"low":20.0,"prices":[[120,20.0]]},
 "shop-www.cowshed.com-15857932009855":{"first_scan":120,"first_seen":1798311826,"high":21.0,"low":21.0,"prices":[[120,21.0]]},
 "shop-www.cowshed.com-15857979261311":{"first_scan":120,"first_seen":1798311826,"high":29.25,"low":29.25,"prices":[[120,29.25]]},
