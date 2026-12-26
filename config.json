@@ -346,7 +346,8 @@
     { "name": "Molton Brown", "search_text": "molton brown", "price_to": 15, "subcategory": "grooming", "brand_match": ["Molton Brown"] },
     { "name": "The White Company", "search_text": "white company candle", "price_to": 15, "subcategory": "grooming", "brand_match": ["White Company"], "require_title_any": ["candle", "candles", "diffuser", "room spray", "home spray", "hand wash", "hand cream", "hand lotion", "body wash", "shower gel"] },
     { "name": "L'Occitane", "search_text": "l'occitane", "price_to": 12, "subcategory": "grooming", "brand_match": ["L'Occitane"] },
-    { "name": "Elemis", "search_text": "elemis", "price_to": 25, "subcategory": "grooming", "brand_match": ["Elemis"] }
+    { "name": "Elemis", "search_text": "elemis", "price_to": 25, "subcategory": "grooming", "brand_match": ["Elemis"] },
+    { "name": "M&S Apothecary", "search_text": "m&s apothecary", "price_to": 12, "subcategory": "grooming", "brand_match": ["Marks & Spencer", "Marks and Spencer", "M&S"], "require_title_any": ["apothecary", "warmth candle", "warmth diffuser", "warmth reed", "warmth mini", "warmth scent"] }
   ],
 
   "_shop_note": "Shops: only products marked down by at least shop_min_discount_pct, and (with shop_require_my_size) only if a marked-down size in stock is one of my_sizes or next_sizes - next sizes rank lower and never alert. One-size products always count.",

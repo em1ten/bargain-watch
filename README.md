@@ -588,7 +588,8 @@ alongside Technology/Games/Music/Football.
   (250 overall, 5 per brand, 40 per shop) until its `until` date, then stops.
 - **Grooming tab.** Mixes two sources: unused items on Vinted from everyday
   brands (NEOM, Rituals, Horace, Cowshed, This Works, Malin + Goetz,
-  Molton Brown, The White Company, L'Occitane, Elemis) and sales
+  Molton Brown, The White Company, L'Occitane, Elemis,
+  M&S Apothecary) and sales
   on brands' own sites (`"section": "grooming"` in `shop_watches`). To limit
   fakes: no designer brands, no perfume, the brand tag must match, and a seller
   with five or more of these in one scan is flagged as a bulk seller.
