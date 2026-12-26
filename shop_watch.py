@@ -733,22 +733,27 @@ SALE_WORDS = re.compile(r"sale|clearance|outlet|archive|last|reduced|markdown|en
 
 
 def list_sale_collections(shop_watches):
-    for shop in shop_watches:
-        domain = shop["domain"]
-        print(f"\n{shop['name']} ({domain})")
-        cols, _t, err = fetch_paginated(f"https://{domain}/collections.json", "collections", 10)
-        if err:
-            print(f"  ! {err}")
-        for c in cols:
-            label = f"{c.get('handle', '')} {c.get('title', '')}"
-            if SALE_WORDS.search(label):
-                print(f"  {c.get('handle'):40s} {c.get('products_count', '?'):>5}  {c.get('title')}")
-        time.sleep(PAGE_DELAY)
-
-
-# --------------------------------------------------------------------------
-# Main
-# --------------------------------------------------------------------------
+    from collections import Counter
+    for d in """neomwellbeing.com www.neomwellbeing.com www.neomorganics.com horace.co www.horace.co uk.horace.co horace.com malinandgoetz.co.uk www.malinandgoetz.co.uk haeckels.co.uk labruket.com www.labruket.co.uk laboratoryperfumes.com earlofeast.com www.earlofeast.com murdocklondon.com www.murdocklondon.com bulldogskincare.com uk.bulldogskincare.com www.jackblack.co.uk houseofhackney.com www.thisworks.com thisworks.com www.wildsmithskin.com www.ren-skincare.com uk.elemis.com www.thewhitecompany.com stoneandspear.com evermore.london www.stgeorgesoap.com www.percyandreed.com www.cowshed.com cowshed.com www.floris.com www.florislondon.com www.tedsgroomingroom.com captainfawcett.com www.captainfawcett.com www.shakeup-cosmetics.com www.disciplelondon.com hawkinsandbrimble.co.uk www.baxterofcalifornia.com www.triumphanddisaster.com www.scottishfinesoaps.com www.noblepanacea.com www.maisonmargiela-fragrances.co.uk www.skandinavisk.com skandinavisk.com www.boysmells.com www.pestlemortar.com www.skinandme.com www.manual.co""".split():
+        try:
+            r = requests.get(f"https://{d}/products.json", params={"limit": 250}, headers=REQUEST_HEADERS, timeout=15)
+            ps = r.json().get("products", [])
+        except Exception as e:
+            print(f"PROBE {d}: no ({getattr(locals().get('r'),'status_code','-')} {type(e).__name__})"); continue
+        try:
+            cur = requests.get(f"https://{d}/cart.js", headers=REQUEST_HEADERS, timeout=15).json().get("currency")
+        except Exception:
+            cur = "?"
+        sale = []
+        for x in ps:
+            for v in x.get("variants", []):
+                a, b = parse_price(v.get("price")), parse_price(v.get("compare_at_price"))
+                if a and b and b > a and v.get("available"):
+                    sale.append((round(100 - a / b * 100), a, b, x["title"], x.get("product_type"), v.get("title"))); break
+        sale.sort(reverse=True)
+        print(f"PROBE {d} -> {r.url.split('/')[2]} {cur}: {len(ps)} products, {len(sale)} reduced; types {Counter(x.get('product_type') for x in ps).most_common(8)}; vendors {Counter(x.get('vendor') for x in ps).most_common(3)}")
+        for q in sale[:7]:
+            print("   ", q)
 
 def main():
     with open(CONFIG_PATH) as f:
