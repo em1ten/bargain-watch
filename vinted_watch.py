@@ -1145,9 +1145,16 @@ def queue_for_digest(cards):
         old = queue.get(str(c["id"]))
         if old is None or c.get("score", 0) >= old.get("score", 0):
             queue[str(c["id"])] = compact(c)
-    if len(queue) > 150:  # keep the state small
-        best = sorted(queue.values(), key=lambda c: c.get("score", 0), reverse=True)[:150]
-        NOTIFY_STATE["queue"] = {str(c["id"]): c for c in best}
+    # Keep the state small, section by section: one overall limit let a busy
+    # section (Grooming's first scan, 26 Dec 2026) push out all the clothing.
+    by_section = {}
+    for c in sorted(queue.values(), key=lambda c: c.get("score", 0), reverse=True):
+        by_section.setdefault(section_of(c), []).append(c)
+    NOTIFY_STATE["queue"] = {
+        str(c["id"]): c
+        for name, cards in by_section.items()
+        for c in cards[:60 if name == "Clothing" else 25]
+    }
 
 
 def digest_text(sections):
