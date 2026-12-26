@@ -1205,7 +1205,9 @@ def main():
     session = new_session(domain, config.get("locale", "en-GB"))
     all_cards = []
     errors = []
+    scanned = set()  # watches that got an answer from Vinted this time
     consecutive_404s = 0
+    consecutive_403s = 0
     newest_failures = 0
     newest_disabled = False
     push_candidates = []
@@ -1360,7 +1362,17 @@ def main():
 
         if not fetched_ok:
             errors.append(name)
-            consecutive_404s = consecutive_404s + 1 if last_error is not None and "404" in str(last_error) else 0
+            status = str(last_error)[:3]
+            consecutive_404s = consecutive_404s + 1 if status == "404" else 0
+            consecutive_403s = consecutive_403s + 1 if status == "403" else 0
+            if consecutive_403s >= 5:
+                # Vinted refuses some GitHub runners outright. Asking for the
+                # other 110 watches only gets 110 more refusals, so stop and
+                # let the next hourly scan try.
+                print("\n! STOPPING: 5 refusals (403) in a row - Vinted is blocking this run. "
+                      "Keeping the last good listings.")
+                aborted = True
+                break
             if consecutive_404s >= 5:
                 print(
                     "\n! ABORTING: 5 consecutive 404s on every candidate API path.\n"
@@ -1376,6 +1388,8 @@ def main():
             time.sleep(2)
             continue
         consecutive_404s = 0
+        consecutive_403s = 0
+        scanned.add(name)
 
         if skipped_count:
             print(f"  {skipped_count} item(s) skipped due to unexpected data")
@@ -1430,8 +1444,12 @@ def main():
         c.pop("unseen", None)
 
     # A watch whose request failed this time keeps its cards from the last
-    # scan, rather than vanishing from the dashboard until the next one.
-    if errors and not aborted:
+    # scan, rather than vanishing from the dashboard until the next one. That
+    # includes watches never reached because the scan stopped early: skipping
+    # them wiped all 857 listings on 26 Dec 2026.
+    if aborted:
+        errors = [w["name"] for w in scan_plan if w["name"] not in scanned]
+    if errors:
         failed = set(errors)
         carried = [c for c in previous_feed if c.get("watch") in failed and c.get("marketplace") != "shop"]
         if carried:
@@ -1559,7 +1577,12 @@ def main():
     }
 
     DOCS_DIR.mkdir(exist_ok=True)
-    save_json(DATA_PATH, dashboard)
+    if scanned or not previous_feed:
+        save_json(DATA_PATH, dashboard)
+    else:
+        # Nothing got through, so leave the file alone: "Scanned ... ago" on
+        # the dashboard then keeps showing when the listings were really read.
+        print("No watch got through - dashboard left as the last good scan had it.")
     save_price_history(SEEN_PATH, price_history)
     print(f"Done. {len(feed)} listings in the feed, {len(price_history)} items in history.")
 
