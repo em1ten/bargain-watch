@@ -1,4 +1,4 @@
-{"version":2,"scan":125,"alerts":{"day":"2026-12-27","sent":1},"items":{
+{"version":2,"scan":126,"alerts":{"day":"2026-12-27","sent":1},"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0],[108,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -267,7 +267,6 @@
 "shop-andsons.co.uk-7201011400809":{"first_scan":1,"first_seen":null,"high":80.0,"low":80.0,"prices":[[1,80.0]]},
 "shop-andsons.co.uk-7220138541161":{"first_scan":1,"first_seen":null,"high":145.0,"low":110.0,"prices":[[1,115.0],[2,145.0],[38,125.0],[48,110.0],[60,145.0]]},
 "shop-andsons.co.uk-7295956484201":{"first_scan":1,"first_seen":null,"high":110.0,"low":110.0,"prices":[[1,110.0]]},
-"shop-andsons.co.uk-7297480982633":{"first_scan":1,"first_seen":null,"high":105.0,"low":90.0,"prices":[[1,105.0],[48,90.0]]},
 "shop-andsons.co.uk-7335476953193":{"first_scan":2,"first_seen":1794319837,"high":145.0,"low":110.0,"prices":[[2,145.0],[38,125.0],[48,110.0],[60,145.0]]},
 "shop-andsons.co.uk-7377986781289":{"first_scan":2,"first_seen":1794319837,"high":275.0,"low":225.0,"prices":[[2,275.0],[26,235.0],[27,275.0],[38,235.0],[48,225.0],[60,275.0]]},
 "shop-andsons.co.uk-7406954414185":{"first_scan":1,"first_seen":null,"high":65.0,"low":55.0,"prices":[[1,65.0],[48,55.0]]},
@@ -13709,7 +13708,6 @@
 "shop-www.peggsandson.com-16000165904764":{"first_scan":109,"first_seen":1798052648,"high":335.0,"low":335.0,"prices":[[109,335.0]]},
 "shop-www.peggsandson.com-16000166003068":{"first_scan":43,"first_seen":1795528308,"high":235.0,"low":188.0,"prices":[[43,235.0],[112,188.0]]},
 "shop-www.peggsandson.com-16000167772540":{"first_scan":103,"first_seen":1797887241,"high":335.0,"low":335.0,"prices":[[103,335.0]]},
-"shop-www.peggsandson.com-16000239141244":{"first_scan":43,"first_seen":1795528308,"high":450.0,"low":360.0,"prices":[[43,450.0],[112,360.0]]},
 "shop-www.peggsandson.com-16000239599996":{"first_scan":43,"first_seen":1795528308,"high":450.0,"low":315.0,"prices":[[43,450.0],[112,315.0]]},
 "shop-www.peggsandson.com-16000240025980":{"first_scan":43,"first_seen":1795528308,"high":300.0,"low":210.0,"prices":[[43,300.0],[112,210.0]]},
 "shop-www.peggsandson.com-16000240451964":{"first_scan":43,"first_seen":1795528308,"high":300.0,"low":240.0,"prices":[[43,300.0],[112,240.0]]},
@@ -34469,6 +34467,7 @@
 "shop-www.yardsstore.com-8395575525624":{"first_scan":2,"first_seen":1794319837,"high":50.0,"low":50.0,"prices":[[2,50.0]]},
 "shop-www.yardsstore.com-8395575591160":{"first_scan":2,"first_seen":1794319837,"high":35.0,"low":30.0,"prices":[[2,35.0],[84,30.0]]},
 "shop-www.yardsstore.com-8395576017144":{"first_scan":2,"first_seen":1794319837,"high":40.0,"low":40.0,"prices":[[2,40.0]]},
+"shop-www.yardsstore.com-8395576180984":{"first_scan":126,"first_seen":1798420560,"high":50.0,"low":50.0,"prices":[[126,50.0]]},
 "shop-www.yardsstore.com-8413403775224":{"first_scan":2,"first_seen":1794319837,"high":35.0,"low":28.0,"prices":[[2,35.0],[30,28.0]]},
 "shop-www.yardsstore.com-8413403971832":{"first_scan":2,"first_seen":1794319837,"high":50.0,"low":50.0,"prices":[[2,50.0]]},
 "shop-www.yardsstore.com-8413404102904":{"first_scan":2,"first_seen":1794319837,"high":40.0,"low":32.0,"prices":[[2,40.0],[30,32.0],[62,40.0],[64,34.0],[72,32.0],[77,40.0]]},
