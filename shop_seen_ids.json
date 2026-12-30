@@ -1,4 +1,4 @@
-{"version":2,"scan":131,"alerts":{"day":"2026-12-29","sent":0},"items":{
+{"version":2,"scan":132,"alerts":{"day":"2026-12-29","sent":0},"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0],[108,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -13558,7 +13558,6 @@
 "shop-www.peggsandson.com-16000091554172":{"first_scan":43,"first_seen":1795528308,"high":339.0,"low":237.3,"prices":[[43,339.0],[112,237.3]]},
 "shop-www.peggsandson.com-16000091849084":{"first_scan":43,"first_seen":1795528308,"high":459.0,"low":367.2,"prices":[[43,459.0],[112,367.2]]},
 "shop-www.peggsandson.com-16000100499836":{"first_scan":43,"first_seen":1795528308,"high":22.5,"low":18.0,"prices":[[43,22.5],[112,18.0]]},
-"shop-www.peggsandson.com-16000101056892":{"first_scan":43,"first_seen":1795528308,"high":25.0,"low":20.0,"prices":[[43,25.0],[112,20.0]]},
 "shop-www.peggsandson.com-16000101286268":{"first_scan":75,"first_seen":1796850766,"high":439.0,"low":439.0,"prices":[[75,439.0]]},
 "shop-www.peggsandson.com-16000101319036":{"first_scan":46,"first_seen":1795634539,"high":959.0,"low":959.0,"prices":[[46,959.0]]},
 "shop-www.peggsandson.com-16000101482876":{"first_scan":46,"first_seen":1795634539,"high":459.0,"low":459.0,"prices":[[46,459.0]]},
