@@ -1,4 +1,4 @@
-{"version":2,"scan":138,"alerts":{"day":"2027-01-01","sent":0},"items":{
+{"version":2,"scan":139,"alerts":{"day":"2027-01-01","sent":0},"items":{
 "shop-andsons.co.uk-10451643987":{"first_scan":2,"first_seen":1794319837,"high":45.0,"low":40.0,"prices":[[2,45.0],[38,40.0],[60,45.0]]},
 "shop-andsons.co.uk-10451848019":{"first_scan":1,"first_seen":null,"high":55.0,"low":40.0,"prices":[[1,40.0],[2,55.0],[26,45.0],[48,40.0],[60,55.0],[108,40.0]]},
 "shop-andsons.co.uk-14783060312451":{"first_scan":1,"first_seen":null,"high":85.0,"low":85.0,"prices":[[1,85.0]]},
@@ -10699,7 +10699,6 @@
 "shop-thecreamstore.com-331398":{"first_scan":119,"first_seen":1798311064,"high":83.3,"low":83.3,"prices":[[119,83.3]]},
 "shop-thecreamstore.com-331413":{"first_scan":119,"first_seen":1798311064,"high":188.3,"low":188.3,"prices":[[119,188.3]]},
 "shop-thecreamstore.com-331419":{"first_scan":119,"first_seen":1798311064,"high":35.0,"low":35.0,"prices":[[119,35.0]]},
-"shop-thecreamstore.com-331424":{"first_scan":119,"first_seen":1798311064,"high":161.4,"low":161.4,"prices":[[119,161.4]]},
 "shop-thecreamstore.com-331432":{"first_scan":119,"first_seen":1798311064,"high":84.5,"low":84.5,"prices":[[119,84.5]]},
 "shop-thecreamstore.com-331438":{"first_scan":119,"first_seen":1798311064,"high":50.0,"low":50.0,"prices":[[119,50.0]]},
 "shop-thecreamstore.com-331447":{"first_scan":119,"first_seen":1798311064,"high":139.3,"low":139.3,"prices":[[119,139.3]]},
